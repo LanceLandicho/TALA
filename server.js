@@ -181,7 +181,7 @@ process.on('unhandledRejection', (reason, promise) => {
 
 app.listen(PORT, () => {
   console.log(`========================================`);
-  console.log(`  KEEP UP SYSTEM - Objectives 1-5 Active`);
+  console.log(`  TALA SYSTEM - Objectives 1-5 Active`);
   console.log(`  Server listening on port: ${PORT}     `);
   console.log(`  Local URL: http://localhost:${PORT}   `);
   console.log(`========================================`);

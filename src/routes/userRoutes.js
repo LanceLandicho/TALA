@@ -10,5 +10,6 @@ router.use(AuthMiddleware.requireApiAuth(['RHU_ADMINISTRATOR']));
 router.get('/', UserController.listUsers);
 router.post('/', UserController.createUser);
 router.put('/:id', UserController.updateUser);
+router.delete('/:id', UserController.deleteUser);
 
 module.exports = router;

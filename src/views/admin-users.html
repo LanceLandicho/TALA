@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/jpeg" href="/images/LOGO.jpg">
   <link rel="shortcut icon" href="/images/LOGO.jpg">
-  <title>User Accounts - KEEP UP</title>
+  <title>User Accounts - TALA</title>
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .inline-select {
@@ -30,6 +30,221 @@
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
+
+    .action-edit-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .action-edit-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #dc2626;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: color 0.15s;
+    }
+
+    .password-toggle-btn:hover {
+      color: #0f172a;
+    }
+
+    .action-delete-btn {
+      background: #ffffff;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .action-delete-btn:hover {
+      background: #fef2f2;
+      border-color: #f87171;
+      color: #b91c1c;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(220, 38, 38, 0.15);
+    }
+
+    /* Modal dialog styling for delete confirmation, loading, & success */
+    .record-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .record-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      box-sizing: border-box;
+      animation: modalScaleUp 0.18s ease-out;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @keyframes modalScaleUp {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .record-modal-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px auto;
+    }
+
+    .record-modal-icon-wrap.warning {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .record-modal-icon-wrap.success {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .record-modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+    }
+
+    .record-modal-desc {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.55;
+      margin: 0 0 20px 0;
+    }
+
+    .record-modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .record-modal-btn {
+      flex: 1;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    .record-modal-btn.cancel {
+      background: #ffffff;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .record-modal-btn.cancel:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+
+    .record-modal-btn.confirm {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1.5px solid #dc2626;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+    }
+
+    .record-modal-btn.confirm:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .record-modal-btn.success-ok {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1.5px solid #16a34a;
+      min-width: 140px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+    }
+
+    .record-modal-btn.success-ok:hover {
+      background: #15803d;
+      border-color: #15803d;
+    }
+
+    .record-modal-spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #f1f5f9;
+      border-top-color: #dc2626;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px auto;
+    }
   </style>
 </head>
 
@@ -45,11 +260,11 @@
         <div class="sidebar-brand-logo">
           <img src="/images/LOGO.jpg" alt="RHU Paete Logo">
         </div>
-        <span class="sidebar-brand-name">Keep Up</span>
+        <span class="sidebar-brand-name">TALA</span>
       </div>
 
       <div class="sidebar-user">
-        <div class="user-avatar" id="layout-user-initials">--</div>
+        <div class="user-avatar" id="layout-user-initials" style="display: none;">--</div>
         <div class="user-info">
           <div class="user-name" id="layout-user-name">Loading...</div>
           <span class="user-role-badge" id="layout-user-role">---</span>
@@ -96,8 +311,8 @@
             <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
           </svg>
         </button>
-        <span class="sidebar-brand-name">Keep Up</span>
-        <div style="width: 32px; height: 32px; font-size: 13px;" class="user-avatar" id="mobile-user-initials">--</div>
+        <span class="sidebar-brand-name">TALA</span>
+        <div style="width: 32px; height: 32px; font-size: 13px;; display: none;" class="user-avatar" id="mobile-user-initials">--</div>
       </header>
 
       <!-- Content Section -->
@@ -136,11 +351,12 @@
                 <th>Assigned Role</th>
                 <th>Status</th>
                 <th>Toggle Status</th>
+                <th style="text-align: center;">Actions</th>
               </tr>
             </thead>
             <tbody id="users-table-body">
               <tr>
-                <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">
                   Loading user records...
                 </td>
               </tr>
@@ -175,7 +391,7 @@
           <div class="form-group">
             <label class="form-label" for="email">Email Address</label>
             <input class="form-input" style="padding-left: 14px;" type="email" id="email"
-              placeholder="e.g., jane@keepup.com" required>
+              placeholder="e.g., nurse@tala.com" required>
           </div>
 
           <div class="form-group">
@@ -188,10 +404,10 @@
             <label class="form-label" for="role">System Role</label>
             <select class="form-select" id="role" required>
               <option value="" disabled selected>Select system role</option>
-              <option value="RHU_ADMINISTRATOR">RHU Administrator</option>
-              <option value="RECORDS_STAFF">Records Staff</option>
-              <option value="HEALTHCARE_PERSONNEL">Healthcare Personnel</option>
-              <option value="ADMINISTRATIVE_STAFF">Administrative Staff</option>
+              <option value="RHU_ADMINISTRATOR">Administrator</option>
+              <option value="RECORDS_STAFF">Nurse</option>
+              <option value="HEALTHCARE_PERSONNEL">Midwife</option>
+              <option value="ADMINISTRATIVE_STAFF">Doctor</option>
             </select>
           </div>
         </div>
@@ -204,6 +420,127 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="modal-overlay" id="edit-user-modal">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 class="card-title">Edit User Account</h3>
+        <button class="modal-close" id="close-edit-modal-btn">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="edit-user-form">
+        <input type="hidden" id="edit-user-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="edit-full-name">Full Name</label>
+            <input class="form-input" style="padding-left: 14px;" type="text" id="edit-full-name"
+              placeholder="e.g., Jane Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-email">Email Address</label>
+            <input class="form-input" style="padding-left: 14px;" type="email" id="edit-email"
+              placeholder="e.g., nurse@tala.com" required>
+            <small style="color: var(--text-muted); font-size: 11.5px; margin-top: 4px; display: block;">
+              Changing this email will update the login username for this user.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-password">New Password</label>
+            <div class="password-wrapper">
+              <input class="form-input" style="padding-left: 14px; padding-right: 42px;" type="password" id="edit-password"
+                placeholder="Leave blank to keep current password" minlength="6">
+              <button type="button" class="password-toggle-btn" id="toggle-edit-password-btn" title="Show or hide password">
+                <svg id="edit-eye-icon" style="width: 18px; height: 18px;" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                </svg>
+              </button>
+            </div>
+            <small style="color: var(--text-muted); font-size: 11.5px; margin-top: 4px; display: block;">
+              Leave blank to keep the current password unchanged (minimum 6 characters if changing).
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-role">System Role</label>
+            <select class="form-select" id="edit-role" required>
+              <option value="RHU_ADMINISTRATOR">Administrator</option>
+              <option value="RECORDS_STAFF">Nurse</option>
+              <option value="HEALTHCARE_PERSONNEL">Midwife</option>
+              <option value="ADMINISTRATIVE_STAFF">Doctor</option>
+            </select>
+            <small id="edit-self-role-note" style="display: none; color: #f59e0b; font-size: 11.5px; margin-top: 4px;">
+              You cannot change your own administrator role.
+            </small>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" id="cancel-edit-modal-btn">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="save-edit-user-btn">
+            <span class="btn-text">Save Changes</span>
+            <span class="spinner"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 1. User Delete Confirmation Modal ── -->
+  <div id="user-delete-confirm-modal" class="record-modal-overlay" style="display: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-icon-wrap warning">
+        <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: currentColor;">
+          <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+        </svg>
+      </div>
+      <h3 class="record-modal-title">Delete User Account</h3>
+      <p class="record-modal-desc" id="user-delete-modal-desc" style="margin-bottom: 24px;">
+        Are you sure you want to permanently delete this user account?
+      </p>
+
+      <div class="record-modal-actions">
+        <button type="button" class="record-modal-btn cancel" onclick="closeDeleteUserModal()">Cancel</button>
+        <button type="button" class="record-modal-btn confirm" id="btn-confirm-user-delete" onclick="executeDeleteUser()">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. User Delete Loading Modal ── -->
+  <div id="user-delete-loading-modal" class="record-modal-overlay" style="display: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-spinner"></div>
+      <h3 class="record-modal-title" style="margin-top: 14px;">Deleting User Account...</h3>
+      <p class="record-modal-desc" style="margin-bottom: 0;">
+        Please wait while the user account is being permanently removed...
+      </p>
+    </div>
+  </div>
+
+  <!-- ── 3. User Delete Success Modal ── -->
+  <div id="user-delete-success-modal" class="record-modal-overlay" style="display: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-icon-wrap success">
+        <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </div>
+      <h3 class="record-modal-title" style="color: #16a34a;">User Account Deleted</h3>
+      <p class="record-modal-desc" id="user-delete-success-desc" style="margin-bottom: 20px;">
+        The user account has been successfully deleted.
+      </p>
+      <div class="record-modal-actions" style="justify-content: center;">
+        <button type="button" class="record-modal-btn success-ok" onclick="closeDeleteSuccessModal()">OK</button>
+      </div>
     </div>
   </div>
 
@@ -289,6 +626,109 @@
           filterUsers(query);
         });
       }
+
+      // Edit User Modal Controls
+      const editModal = document.getElementById('edit-user-modal');
+      const closeEditBtn = document.getElementById('close-edit-modal-btn');
+      const cancelEditBtn = document.getElementById('cancel-edit-modal-btn');
+      const editForm = document.getElementById('edit-user-form');
+      const saveEditBtn = document.getElementById('save-edit-user-btn');
+      const togglePasswordBtn = document.getElementById('toggle-edit-password-btn');
+      const editPasswordInput = document.getElementById('edit-password');
+
+      const closeEditModal = () => {
+        editModal.classList.remove('active');
+        editForm.reset();
+        editPasswordInput.type = 'password';
+      };
+
+      closeEditBtn.addEventListener('click', closeEditModal);
+      cancelEditBtn.addEventListener('click', closeEditModal);
+
+      if (togglePasswordBtn) {
+        togglePasswordBtn.addEventListener('click', () => {
+          if (editPasswordInput.type === 'password') {
+            editPasswordInput.type = 'text';
+          } else {
+            editPasswordInput.type = 'password';
+          }
+        });
+      }
+
+      window.openEditUserModal = function (userId) {
+        const user = allUsers.find(u => u.id === userId);
+        if (!user) {
+          showToast('User record not found.', 'error');
+          return;
+        }
+
+        const isSelf = user.id === currentUser.id;
+        document.getElementById('edit-user-id').value = user.id;
+        document.getElementById('edit-full-name').value = user.full_name || '';
+        document.getElementById('edit-email').value = user.email || '';
+        document.getElementById('edit-password').value = '';
+
+        const roleSelect = document.getElementById('edit-role');
+        roleSelect.value = user.role;
+        roleSelect.disabled = isSelf;
+
+        const roleNote = document.getElementById('edit-self-role-note');
+        if (roleNote) roleNote.style.display = isSelf ? 'block' : 'none';
+
+        editModal.classList.add('active');
+      };
+
+      // Edit User Submission Handler
+      editForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const userId = document.getElementById('edit-user-id').value;
+        const full_name = document.getElementById('edit-full-name').value.trim();
+        const email = document.getElementById('edit-email').value.trim();
+        const password = document.getElementById('edit-password').value;
+        const role = document.getElementById('edit-role').value;
+
+        if (!email) {
+          showToast('Email address is required.', 'warning');
+          return;
+        }
+
+        if (password && password.length < 6) {
+          showToast('New password must be at least 6 characters long.', 'warning');
+          return;
+        }
+
+        const payload = { full_name, email };
+        const user = allUsers.find(u => u.id === userId);
+        if (user && user.id !== currentUser.id) {
+          payload.role = role;
+        }
+        if (password && password.trim() !== '') {
+          payload.password = password;
+        }
+
+        saveEditBtn.classList.add('loading');
+        saveEditBtn.disabled = true;
+
+        try {
+          const res = await API.updateUser(userId, payload);
+          if (res && res.success) {
+            showToast(res.message, 'success');
+            closeEditModal();
+            await fetchAndRenderUsers();
+
+            // Refresh DOM profile if admin edited their own account
+            if (userId === currentUser.id) {
+              await loadUserProfile(true);
+            }
+          }
+        } catch (error) {
+          showToast(error.message || 'Failed to update user account.', 'error');
+        } finally {
+          saveEditBtn.classList.remove('loading');
+          saveEditBtn.disabled = false;
+        }
+      });
     });
 
     // Fetch users and render in table
@@ -311,7 +751,7 @@
       if (usersList.length === 0) {
         tableBody.innerHTML = `
           <tr>
-            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px;">
+            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">
               No users matching search criteria.
             </td>
           </tr>
@@ -333,10 +773,10 @@
                 onchange="handleRoleChange('${user.id}', this.value)"
                 ${isSelf ? 'disabled' : ''}
               >
-                <option value="RHU_ADMINISTRATOR" ${user.role === 'RHU_ADMINISTRATOR' ? 'selected' : ''}>RHU Administrator</option>
-                <option value="RECORDS_STAFF" ${user.role === 'RECORDS_STAFF' ? 'selected' : ''}>Records Staff</option>
-                <option value="HEALTHCARE_PERSONNEL" ${user.role === 'HEALTHCARE_PERSONNEL' ? 'selected' : ''}>Healthcare Personnel</option>
-                <option value="ADMINISTRATIVE_STAFF" ${user.role === 'ADMINISTRATIVE_STAFF' ? 'selected' : ''}>Administrative Staff</option>
+                <option value="RHU_ADMINISTRATOR" ${user.role === 'RHU_ADMINISTRATOR' ? 'selected' : ''}>Administrator</option>
+                <option value="RECORDS_STAFF" ${user.role === 'RECORDS_STAFF' ? 'selected' : ''}>Nurse</option>
+                <option value="HEALTHCARE_PERSONNEL" ${user.role === 'HEALTHCARE_PERSONNEL' ? 'selected' : ''}>Midwife</option>
+                <option value="ADMINISTRATIVE_STAFF" ${user.role === 'ADMINISTRATIVE_STAFF' ? 'selected' : ''}>Doctor</option>
               </select>
             </td>
             <td>
@@ -354,6 +794,36 @@
                 >
                 <span class="slider"></span>
               </label>
+            </td>
+            <td style="text-align: center;">
+              <div style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                <button 
+                  type="button" 
+                  class="action-edit-btn" 
+                  onclick="openEditUserModal('${user.id}')"
+                  title="Edit user details"
+                >
+                  <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                  </svg>
+                  Edit
+                </button>
+                ${!isSelf ? `
+                  <button 
+                    type="button" 
+                    class="action-delete-btn" 
+                    onclick="openDeleteUserModal('${user.id}')"
+                    title="Delete user account"
+                  >
+                    <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                    Delete
+                  </button>
+                ` : `
+                  <span style="font-size: 11px; color: var(--text-muted); padding: 0 4px;">(Protected)</span>
+                `}
+              </div>
             </td>
           </tr>
         `;
@@ -416,6 +886,75 @@
         await fetchAndRenderUsers();
       }
     }
+
+    // ── Delete User Confirmation & Execution ──
+    let pendingDeleteUser = null;
+
+    window.openDeleteUserModal = function (userId) {
+      const user = allUsers.find(u => u.id === userId);
+      if (!user) {
+        showToast('User record not found.', 'error');
+        return;
+      }
+      if (user.id === currentUser.id) {
+        showToast('Safety Guard: You cannot delete your own administrator account.', 'error');
+        return;
+      }
+
+      pendingDeleteUser = user;
+      const descEl = document.getElementById('user-delete-modal-desc');
+      if (descEl) {
+        descEl.innerHTML = `Are you sure you want to permanently delete the account for <strong>${escapeHtml(user.full_name)}</strong> (<span style="font-family: monospace;">${escapeHtml(user.email)}</span>)?<br><br><span style="color: #dc2626; font-weight: 700;">Warning:</span> All login credentials and access for this user will be permanently removed. This action cannot be undone.`;
+      }
+
+      const modal = document.getElementById('user-delete-confirm-modal');
+      if (modal) modal.style.display = 'flex';
+    };
+
+    window.closeDeleteUserModal = function () {
+      const modal = document.getElementById('user-delete-confirm-modal');
+      if (modal) modal.style.display = 'none';
+      pendingDeleteUser = null;
+    };
+
+    window.closeDeleteSuccessModal = function () {
+      const modal = document.getElementById('user-delete-success-modal');
+      if (modal) modal.style.display = 'none';
+    };
+
+    window.executeDeleteUser = async function () {
+      if (!pendingDeleteUser) return;
+
+      const confirmModal = document.getElementById('user-delete-confirm-modal');
+      const loadingModal = document.getElementById('user-delete-loading-modal');
+      const successModal = document.getElementById('user-delete-success-modal');
+      const successDesc = document.getElementById('user-delete-success-desc');
+
+      if (confirmModal) confirmModal.style.display = 'none';
+      if (loadingModal) loadingModal.style.display = 'flex';
+
+      const targetUser = pendingDeleteUser;
+
+      try {
+        const res = await API.deleteUser(targetUser.id);
+        if (loadingModal) loadingModal.style.display = 'none';
+
+        if (res && res.success) {
+          if (successDesc) {
+            successDesc.innerHTML = `The account for <strong>${escapeHtml(targetUser.full_name)}</strong> (${escapeHtml(targetUser.email)}) has been permanently removed from the system.`;
+          }
+          if (successModal) successModal.style.display = 'flex';
+
+          pendingDeleteUser = null;
+          await fetchAndRenderUsers();
+        } else {
+          showToast(res && res.message ? res.message : 'Failed to delete user account.', 'error');
+        }
+      } catch (err) {
+        if (loadingModal) loadingModal.style.display = 'none';
+        showToast(err.message || 'Error deleting user account.', 'error');
+      }
+    };
 
     // Simple HTML escaper for safety
     function escapeHtml(str) {

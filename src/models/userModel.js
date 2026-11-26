@@ -113,6 +113,22 @@ const UserModel = {
         console.error('Supabase update user error:', error);
         throw error;
       }
+
+      // Also keep local JSON backup in sync
+      try {
+        const db = readLocalData();
+        const userIndex = db.users.findIndex(u => u.id === id);
+        if (userIndex !== -1) {
+          db.users[userIndex] = {
+            ...db.users[userIndex],
+            ...cleanUpdates
+          };
+          writeLocalData(db);
+        }
+      } catch (localErr) {
+        console.warn('Could not sync local JSON backup:', localErr);
+      }
+
       return data;
     } else {
       const db = readLocalData();
@@ -129,6 +145,40 @@ const UserModel = {
       
       writeLocalData(db);
       return db.users[userIndex];
+    }
+  },
+
+  // Delete a user account by ID
+  async delete(id) {
+    if (isSupabase) {
+      const { data, error } = await dbClient
+        .from('users')
+        .delete()
+        .eq('id', id)
+        .select()
+        .maybeSingle();
+
+      if (error) {
+        console.error('Supabase delete user error:', error);
+        throw error;
+      }
+
+      // Also sync local JSON database
+      try {
+        const db = readLocalData();
+        db.users = db.users.filter(u => u.id !== id);
+        writeLocalData(db);
+      } catch (localErr) {
+        console.warn('Could not sync local JSON backup on delete:', localErr);
+      }
+
+      return data || true;
+    } else {
+      const db = readLocalData();
+      const initialCount = db.users.length;
+      db.users = db.users.filter(u => u.id !== id);
+      writeLocalData(db);
+      return db.users.length < initialCount;
     }
   },
 

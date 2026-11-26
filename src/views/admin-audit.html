@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/jpeg" href="/images/LOGO.jpg">
   <link rel="shortcut icon" href="/images/LOGO.jpg">
-  <title>Audit Log Review - KEEP UP</title>
+  <title>Audit Log Review - TALA</title>
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .audit-filters {
@@ -56,11 +56,11 @@
         <div class="sidebar-brand-logo">
           <img src="/images/LOGO.jpg" alt="RHU Paete Logo">
         </div>
-        <span class="sidebar-brand-name">Keep Up</span>
+        <span class="sidebar-brand-name">TALA</span>
       </div>
 
       <div class="sidebar-user">
-        <div class="user-avatar" id="layout-user-initials">--</div>
+        <div class="user-avatar" id="layout-user-initials" style="display: none;">--</div>
         <div class="user-info">
           <div class="user-name" id="layout-user-name">Loading...</div>
           <span class="user-role-badge" id="layout-user-role">---</span>
@@ -88,8 +88,8 @@
             <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
           </svg>
         </button>
-        <span class="sidebar-brand-name">Keep Up</span>
-        <div style="width: 32px; height: 32px; font-size: 13px;" class="user-avatar" id="mobile-user-initials">--</div>
+        <span class="sidebar-brand-name">TALA</span>
+        <div style="width: 32px; height: 32px; font-size: 13px;; display: none;" class="user-avatar" id="mobile-user-initials">--</div>
       </header>
 
       <div class="welcome-banner">
@@ -248,10 +248,15 @@
     }
 
     function updateMetrics(logs) {
-      document.getElementById('count-total-events').textContent = logs.length;
-      document.getElementById('count-auth-events').textContent = logs.filter(l => (l.action || '').includes('LOG')).length;
-      document.getElementById('count-user-events').textContent = logs.filter(l => (l.action || '').includes('USER')).length;
-      document.getElementById('count-export-events').textContent = logs.filter(l => (l.action || '').includes('EXPORT')).length;
+      if (!logs) return;
+      const setEl = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setEl('count-total-events', logs.length);
+      setEl('count-auth-events', logs.filter(l => (l.action || '').includes('LOG')).length);
+      setEl('count-user-events', logs.filter(l => (l.action || '').includes('USER')).length);
+      setEl('count-export-events', logs.filter(l => (l.action || '').includes('EXPORT')).length);
     }
 
     function getActionBadge(action) {
@@ -267,9 +272,15 @@
     }
 
     function applyFilters() {
-      const query = (document.getElementById('filter-search').value || '').toLowerCase().trim();
-      const actionFilter = document.getElementById('filter-action').value;
-      const timespanFilter = document.getElementById('filter-timespan').value;
+      const searchInput = document.getElementById('filter-search');
+      const actionSelect = document.getElementById('filter-action');
+      const timespanSelect = document.getElementById('filter-timespan');
+
+      if (!searchInput || !actionSelect || !timespanSelect) return;
+
+      const query = (searchInput.value || '').toLowerCase().trim();
+      const actionFilter = actionSelect.value;
+      const timespanFilter = timespanSelect.value;
 
       const now = new Date();
 
@@ -304,6 +315,8 @@
 
     function renderTable(logs) {
       const tbody = document.getElementById('audit-table-body');
+      if (!tbody) return;
+
       if (!logs || logs.length === 0) {
         tbody.innerHTML = `
           <tr>
@@ -373,7 +386,7 @@
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement('a');
       link.setAttribute('href', encodedUri);
-      link.setAttribute('download', `keepup-audit-logs-${Date.now()}.csv`);
+      link.setAttribute('download', `tala-audit-logs-${Date.now()}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

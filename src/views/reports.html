@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/jpeg" href="/images/LOGO.jpg">
   <link rel="shortcut icon" href="/images/LOGO.jpg">
-  <title>Healthcare Analytics & Reports - KEEP UP</title>
+  <title>Healthcare Analytics & Reports - TALA</title>
   <link rel="stylesheet" href="/css/style.css">
   <!-- Load jsPDF and AutoTable locally for client-side PDF export -->
   <script src="/js/jspdf.umd.min.js"></script>
@@ -593,11 +593,11 @@
         <div class="sidebar-brand-logo">
           <img src="/images/LOGO.jpg" alt="RHU Paete Logo">
         </div>
-        <span class="sidebar-brand-name">Keep Up</span>
+        <span class="sidebar-brand-name">TALA</span>
       </div>
 
       <div class="sidebar-user">
-        <div class="user-avatar" id="layout-user-initials">--</div>
+        <div class="user-avatar" id="layout-user-initials" style="display: none;">--</div>
         <div class="user-info">
           <div class="user-name" id="layout-user-name">Loading...</div>
           <span class="user-role-badge" id="layout-user-role">---</span>
@@ -626,8 +626,8 @@
             <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
           </svg>
         </button>
-        <span class="sidebar-brand-name">Keep Up</span>
-        <div style="width: 32px; height: 32px; font-size: 13px;" class="user-avatar" id="mobile-user-initials">--</div>
+        <span class="sidebar-brand-name">TALA</span>
+        <div style="width: 32px; height: 32px; font-size: 13px;; display: none;" class="user-avatar" id="mobile-user-initials">--</div>
       </header>
 
       <!-- Action Panel & Reports Tabs -->
@@ -3013,9 +3013,9 @@
     // CLIENT-SIDE EXPORTS: CSV
     async function exportCSV() {
       let csvContent = "";
-      const filename = `keepup-analytics-${currentTab}-${Date.now()}.csv`;
+      const filename = `tala-analytics-${currentTab}-${Date.now()}.csv`;
 
-      csvContent += `"KEEP UP SYSTEM - HEALTHCARE ANALYTICS REPORT"\r\n`;
+      csvContent += `"TALA SYSTEM - HEALTHCARE ANALYTICS REPORT"\r\n`;
       csvContent += `"Report:","${tabData[currentTab]?.title || 'Analytics'}"\r\n`;
       
       let periodStr = 'N/A';
@@ -3116,7 +3116,7 @@
         doc.setFont("Helvetica", "normal");
         doc.setFontSize(8);
         doc.setTextColor(148, 163, 184);
-        doc.text(`RHU KEEP-UP Healthcare Analytics & Clinical Intelligence System | Page ${i} of ${totalPages}`, 14, 290);
+        doc.text(`RHU TALA Healthcare Analytics & Clinical Intelligence System | Page ${i} of ${totalPages}`, 14, 290);
       }
     }
 
@@ -3140,7 +3140,7 @@
         doc.setFont("Helvetica", "bold");
         doc.setFontSize(17);
         doc.setTextColor(30, 41, 59);
-        doc.text("KEEP UP SYSTEM - WEEKLY CLINICAL HEALTHCARE ANALYTICS", 14, 20);
+        doc.text("TALA SYSTEM - WEEKLY CLINICAL HEALTHCARE ANALYTICS", 14, 20);
 
         doc.setFont("Helvetica", "normal");
         doc.setFontSize(9.5);
@@ -3312,7 +3312,7 @@
         });
 
         addPdfFooter(doc);
-        doc.save(`keepup-weekly-analytics-${Date.now()}.pdf`);
+        doc.save(`tala-weekly-analytics-${Date.now()}.pdf`);
         showToast('Complete Weekly Analytics PDF downloaded successfully.', 'success');
         await recordExportAudit('PDF');
         return;
@@ -3332,7 +3332,7 @@
         doc.setFont("Helvetica", "bold");
         doc.setFontSize(17);
         doc.setTextColor(30, 41, 59);
-        doc.text("KEEP UP SYSTEM - MONTHLY HEALTHCARE ANALYTICS", 14, 20);
+        doc.text("TALA SYSTEM - MONTHLY HEALTHCARE ANALYTICS", 14, 20);
 
         doc.setFont("Helvetica", "normal");
         doc.setFontSize(9.5);
@@ -3503,7 +3503,7 @@
         });
 
         addPdfFooter(doc);
-        doc.save(`keepup-monthly-analytics-${Date.now()}.pdf`);
+        doc.save(`tala-monthly-analytics-${Date.now()}.pdf`);
         showToast('Complete Monthly Analytics PDF downloaded successfully.', 'success');
         await recordExportAudit('PDF');
         return;
@@ -3523,7 +3523,7 @@
         doc.setFont("Helvetica", "bold");
         doc.setFontSize(17);
         doc.setTextColor(30, 41, 59);
-        doc.text("KEEP UP SYSTEM - YEARLY HEALTHCARE ANALYTICS", 14, 20);
+        doc.text("TALA SYSTEM - YEARLY HEALTHCARE ANALYTICS", 14, 20);
 
         doc.setFont("Helvetica", "normal");
         doc.setFontSize(9.5);
@@ -3667,7 +3667,7 @@
         }
 
         addPdfFooter(doc);
-        doc.save(`keepup-yearly-analytics-${Date.now()}.pdf`);
+        doc.save(`tala-yearly-analytics-${Date.now()}.pdf`);
         showToast('Complete Yearly Analytics PDF downloaded successfully.', 'success');
         await recordExportAudit('PDF');
         return;
@@ -3695,7 +3695,7 @@
       doc.setFont("Helvetica", "bold");
       doc.setFontSize(18);
       doc.setTextColor(30, 41, 59);
-      doc.text("KEEP UP SYSTEM - MASTER HEALTHCARE ANALYTICS REPORT", 14, 20);
+      doc.text("TALA SYSTEM - MASTER HEALTHCARE ANALYTICS REPORT", 14, 20);
 
       doc.setFont("Helvetica", "normal");
       doc.setFontSize(9.5);
@@ -3813,7 +3813,7 @@
       }
 
       addPdfFooter(doc);
-      doc.save(`keepup-master-analytics-report-${Date.now()}.pdf`);
+      doc.save(`tala-master-analytics-report-${Date.now()}.pdf`);
       showToast('Master Analytics PDF (Weekly, Monthly, Yearly) downloaded successfully!', 'success');
       await recordExportAudit('PDF');
     }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/jpeg" href="/images/LOGO.jpg">
   <link rel="shortcut icon" href="/images/LOGO.jpg">
-  <title>Admin Dashboard - KEEP UP</title>
+  <title>Admin Dashboard - TALA</title>
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .metrics-progress-bar {
@@ -33,11 +33,11 @@
         <div class="sidebar-brand-logo">
           <img src="/images/LOGO.jpg" alt="RHU Paete Logo">
         </div>
-        <span class="sidebar-brand-name">Keep Up</span>
+        <span class="sidebar-brand-name">TALA</span>
       </div>
 
       <div class="sidebar-user">
-        <div class="user-avatar" id="layout-user-initials">--</div>
+        <div class="user-avatar" id="layout-user-initials" style="display: none;">--</div>
         <div class="user-info">
           <div class="user-name" id="layout-user-name">Loading...</div>
           <span class="user-role-badge" id="layout-user-role">---</span>
@@ -65,8 +65,8 @@
             <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
           </svg>
         </button>
-        <span class="sidebar-brand-name">Keep Up</span>
-        <div style="width: 32px; height: 32px; font-size: 13px;" class="user-avatar" id="mobile-user-initials">--</div>
+        <span class="sidebar-brand-name">TALA</span>
+        <div style="width: 32px; height: 32px; font-size: 13px;; display: none;" class="user-avatar" id="mobile-user-initials">--</div>
       </header>
 
       <div class="welcome-banner">
@@ -141,19 +141,19 @@
 
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-secondary); padding: 10px 12px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
-              <span>Administrative Staff</span>
+              <span>Doctor</span>
               <strong id="role-count-admin-staff" style="color: #60a5fa; font-size: 15px;">0</strong>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-secondary); padding: 10px 12px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
-              <span>Records Staff</span>
+              <span>Nurse</span>
               <strong id="role-count-records" style="color: #34d399; font-size: 15px;">0</strong>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-secondary); padding: 10px 12px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
-              <span>Healthcare Personnel</span>
+              <span>Midwife</span>
               <strong id="role-count-healthcare" style="color: #a78bfa; font-size: 15px;">0</strong>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-secondary); padding: 10px 12px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
-              <span>RHU Administrators</span>
+              <span>Administrator</span>
               <strong id="role-count-admin" style="color: #f43f5e; font-size: 15px;">0</strong>
             </div>
           </div>
@@ -210,10 +210,10 @@
           setElText('stat-inactive-users', inactive);
 
           // Role Breakdown
-          const adminStaffCount = users.filter(u => u.role === 'ADMINISTRATIVE_STAFF').length;
-          const recordsCount = users.filter(u => u.role === 'RECORDS_STAFF').length;
-          const healthcareCount = users.filter(u => u.role === 'HEALTHCARE_PERSONNEL').length;
-          const adminCount = users.filter(u => u.role === 'RHU_ADMINISTRATOR').length;
+          const adminStaffCount = users.filter(u => u.role === 'ADMINISTRATIVE_STAFF' || u.role === 'DOCTOR').length;
+          const recordsCount = users.filter(u => u.role === 'RECORDS_STAFF' || u.role === 'NURSE').length;
+          const healthcareCount = users.filter(u => u.role === 'HEALTHCARE_PERSONNEL' || u.role === 'MIDWIFE').length;
+          const adminCount = users.filter(u => u.role === 'RHU_ADMINISTRATOR' || u.role === 'ADMINISTRATOR' || u.role === 'ADMIN').length;
 
           setElText('role-count-admin-staff', adminStaffCount);
           setElText('role-count-records', recordsCount);
@@ -227,36 +227,38 @@
           const logs = auditRes.logs || [];
           setElText('stat-total-audits', logs.length);
           const logsContainer = document.getElementById('admin-audit-logs');
-          if (logs.length === 0) {
-            logsContainer.innerHTML = `
-              <div style="text-align: center; color: var(--text-muted); padding: 20px 0;">
-                No system activity logs recorded.
-              </div>
-            `;
-          } else {
-            logsContainer.innerHTML = logs.slice(0, 10).map(log => {
-              const dateStr = new Date(log.created_at).toLocaleString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-              });
-              
-              const escapedEmail = escapeHtml(log.actor_display || log.user_email);
-              const escapedAction = escapeHtml(log.action);
-              const escapedDetails = escapeHtml(log.details);
-              const actorNote = log.actor_sublabel ? ` <span style="color: var(--text-muted); font-size: 11px;">(${escapeHtml(log.actor_sublabel)})</span>` : '';
-              
-              return `
-                <div class="audit-item">
-                  <div class="audit-desc">
-                    <span style="font-weight: 700; color: var(--color-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,0.01); display: inline-block; margin-right: 6px;">${escapedAction}</span>
-                    <strong>${escapedEmail}</strong>${actorNote}: ${escapedDetails}
-                  </div>
-                  <div class="audit-meta">${dateStr} &bull; IP: ${escapeHtml(log.ip_address)}</div>
+          if (logsContainer) {
+            if (logs.length === 0) {
+              logsContainer.innerHTML = `
+                <div style="text-align: center; color: var(--text-muted); padding: 20px 0;">
+                  No system activity logs recorded.
                 </div>
               `;
-            }).join('');
+            } else {
+              logsContainer.innerHTML = logs.slice(0, 10).map(log => {
+                const dateStr = new Date(log.created_at).toLocaleString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit'
+                });
+                
+                const escapedEmail = escapeHtml(log.actor_display || log.user_email);
+                const escapedAction = escapeHtml(log.action);
+                const escapedDetails = escapeHtml(log.details);
+                const actorNote = log.actor_sublabel ? ` <span style="color: var(--text-muted); font-size: 11px;">(${escapeHtml(log.actor_sublabel)})</span>` : '';
+                
+                return `
+                  <div class="audit-item">
+                    <div class="audit-desc">
+                      <span style="font-weight: 700; color: var(--color-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,0.01); display: inline-block; margin-right: 6px;">${escapedAction}</span>
+                      <strong>${escapedEmail}</strong>${actorNote}: ${escapedDetails}
+                    </div>
+                    <div class="audit-meta">${dateStr} &bull; IP: ${escapeHtml(log.ip_address)}</div>
+                  </div>
+                `;
+              }).join('');
+            }
           }
         }
 

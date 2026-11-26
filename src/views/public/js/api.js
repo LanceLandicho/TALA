@@ -1,4 +1,4 @@
-// KEEP UP System - Frontend API Utility
+// TALA System - Frontend API Utility
 
 let csrfTokenCache = null;
 
@@ -184,6 +184,12 @@ const API = {
     });
   },
 
+  async deleteUser(id) {
+    return this.fetchJson(`/api/users/${id}`, {
+      method: 'DELETE'
+    });
+  },
+
   async postForm(url, formData) {
     let csrfHeaders = await this.getCsrfHeaders();
     let response = await fetch(url, {
@@ -299,20 +305,38 @@ window.loadUserProfile = loadUserProfile;
 
 function formatRole(role) {
   switch (role) {
-    case 'RHU_ADMINISTRATOR': return 'RHU Administrator';
-    case 'RECORDS_STAFF': return 'Records Staff';
-    case 'HEALTHCARE_PERSONNEL': return 'Healthcare Personnel';
-    case 'ADMINISTRATIVE_STAFF': return 'Administrative Staff';
+    case 'RHU_ADMINISTRATOR':
+    case 'ADMINISTRATOR':
+    case 'ADMIN':
+      return 'Administrator';
+    case 'RECORDS_STAFF':
+    case 'NURSE':
+      return 'Nurse';
+    case 'HEALTHCARE_PERSONNEL':
+    case 'MIDWIFE':
+      return 'Midwife';
+    case 'ADMINISTRATIVE_STAFF':
+    case 'DOCTOR':
+      return 'Doctor';
     default: return role;
   }
 }
 
 function getRoleClass(role) {
   switch (role) {
-    case 'RHU_ADMINISTRATOR': return 'role-admin';
-    case 'RECORDS_STAFF': return 'role-records';
-    case 'HEALTHCARE_PERSONNEL': return 'role-healthcare';
-    case 'ADMINISTRATIVE_STAFF': return 'role-staff';
+    case 'RHU_ADMINISTRATOR':
+    case 'ADMINISTRATOR':
+    case 'ADMIN':
+      return 'role-admin';
+    case 'RECORDS_STAFF':
+    case 'NURSE':
+      return 'role-records';
+    case 'HEALTHCARE_PERSONNEL':
+    case 'MIDWIFE':
+      return 'role-healthcare';
+    case 'ADMINISTRATIVE_STAFF':
+    case 'DOCTOR':
+      return 'role-staff';
     default: return '';
   }
 }
@@ -363,13 +387,13 @@ function injectSidebarLinks(role) {
 
   let links = [];
 
-  if (role === 'RHU_ADMINISTRATOR') {
+  if (role === 'RHU_ADMINISTRATOR' || role === 'ADMINISTRATOR' || role === 'ADMIN') {
     links = [
       { href: '/dashboard/admin', label: 'System Monitoring', icon: '<path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8v-10h-8v10zm0-18v6h8V3h-8z"/>' },
       { href: '/dashboard/admin/users', label: 'User Accounts', icon: '<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>' },
       { href: '/dashboard/admin/audit', label: 'Audit Log Review', icon: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>' }
     ];
-  } else if (role === 'RECORDS_STAFF') {
+  } else if (role === 'RECORDS_STAFF' || role === 'NURSE') {
     links = [
       { href: '/dashboard/patients', label: 'Patient Directory', icon: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>' },
       { href: '/dashboard/records/batch-status', label: 'Batch Status', icon: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4h2v4zm0-6h-2V7h2v4z"/>' },
@@ -384,7 +408,7 @@ function injectSidebarLinks(role) {
       { href: '/dashboard/duplicates', label: 'Duplicate Warnings', icon: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>' },
       { href: '/dashboard/archives', label: 'Archives Directory', icon: '<path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM6.24 5h11.52l.83 1H5.41l.83-1zM5 19V8h14v11H5zm11-5.5l-4 4-4-4 1.41-1.41L11 13.67V10h2v3.67l1.59-1.58L16 13.5z"/>' }
     ];
-  } else if (role === 'HEALTHCARE_PERSONNEL') {
+  } else if (role === 'HEALTHCARE_PERSONNEL' || role === 'MIDWIFE') {
     links = [
       { href: '/dashboard/patients', label: 'Patient Directory', icon: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>' },
       { section: 'Search & Retrieval' },
@@ -396,7 +420,7 @@ function injectSidebarLinks(role) {
       { href: '/dashboard/documents/medcert', label: 'Medical Certificates', icon: '<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm-1 9h-2V9h2v2zm0 4h-2v-2h2v2zm3-6V3.5L18.5 9H16z"/>', badge: 'MedCert' },
       { href: '/dashboard/documents/maternal', label: 'Maternal Records', icon: '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>', badge: 'Maternal' }
     ];
-  } else if (role === 'ADMINISTRATIVE_STAFF') {
+  } else if (role === 'ADMINISTRATIVE_STAFF' || role === 'DOCTOR') {
     links = [
       { href: '/dashboard/reports', label: 'Analytics & Reports', icon: '<path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8zM4 21h16v-2H4v2z"/>' },
       { href: '/dashboard/patients', label: 'Patient Directory', icon: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>' },
@@ -496,7 +520,7 @@ function ensureLogoutModal() {
           </svg>
         </div>
         <h3 style="font-size: 18px; font-weight: 800; color: #0F172A; margin: 0 0 8px;">Sign Out of System?</h3>
-        <p style="font-size: 13.5px; color: #64748B; margin: 0 0 22px; line-height: 1.5;">Sigurado ka ba na nais mong mag-sign out sa KEEP UP Health System?</p>
+        <p style="font-size: 13.5px; color: #64748B; margin: 0 0 22px; line-height: 1.5;">Sigurado ka ba na nais mong mag-sign out sa TALA Health System?</p>
         <div style="display: flex; gap: 10px; justify-content: center;">
           <button type="button" id="btn-cancel-logout" style="flex: 1; padding: 11px 18px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 13.5px; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.15s;">
             Cancel

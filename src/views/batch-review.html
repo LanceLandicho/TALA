@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/jpeg" href="/images/LOGO.jpg">
   <link rel="shortcut icon" href="/images/LOGO.jpg">
-  <title>Draft Review & Correction - KEEP UP</title>
+  <title>Draft Review & Correction - TALA</title>
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .btn-pill {
@@ -865,7 +865,7 @@
         if (statusBadgeEl) statusBadgeEl.textContent = itemData.status.replace(/_/g, ' ');
 
         // [DEBUG LOGGING IN BROWSER CONSOLE]
-        console.group('%c📄 [KEEP-UP OCR & AI DEBUG] ' + itemData.original_filename, 'color: #dc2626; font-weight: bold; font-size: 13px;');
+        console.group('%c📄 [TALA OCR & AI DEBUG] ' + itemData.original_filename, 'color: #dc2626; font-weight: bold; font-size: 13px;');
         console.log('%c🏷️ Suggested Category:', 'color: #2563eb; font-weight: bold;', itemData.suggested_category);
         console.log('%c🎯 AI Confidence:', 'color: #16a34a; font-weight: bold;', `${Math.round((itemData.confidence_score || 0) * 100)}% (${itemData.confidence_level || 'N/A'})`);
         console.log('%c📝 Extracted OCR Raw Text:', 'color: #d97706; font-weight: bold;\n', itemData.raw_ocr_text || itemData.extracted_text || '(No text extracted)');
