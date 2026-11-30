@@ -743,57 +743,57 @@
           </div>
         </div>
 
-        <!-- ── 1. Delete Confirmation Modal ── -->
-        <div id="delete-confirm-modal" class="record-modal-overlay modal-overlay" style="display: none;">
-          <div class="record-modal-card">
-            <div class="record-modal-icon-wrap warning">
-              <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: currentColor;">
-                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-              </svg>
-            </div>
-            <h3 class="record-modal-title">Delete Patient Record</h3>
-            <p class="record-modal-desc" style="margin-bottom: 24px;">
-              Are you sure you want to delete this record? This medical document will be removed from the patient chart and moved to Archives.
-            </p>
-
-            <div class="record-modal-actions">
-              <button type="button" class="record-modal-btn cancel" onclick="closeDeleteModal()">Cancel</button>
-              <button type="button" class="record-modal-btn confirm" id="btn-confirm-delete-action" onclick="confirmDeleteRecord()">Confirm</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── 2. Delete Loading Modal ── -->
-        <div id="delete-loading-modal" class="record-modal-overlay modal-overlay" style="display: none;">
-          <div class="record-modal-card">
-            <div class="record-modal-spinner"></div>
-            <h3 class="record-modal-title" style="margin-top: 14px;">Moving to Archives...</h3>
-            <p class="record-modal-desc" style="margin-bottom: 0;">
-              Please wait while the medical record is being moved to Archives...
-            </p>
-          </div>
-        </div>
-
-        <!-- ── 3. Delete Success Modal ── -->
-        <div id="delete-success-modal" class="record-modal-overlay modal-overlay" style="display: none;">
-          <div class="record-modal-card">
-            <div class="record-modal-icon-wrap success">
-              <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-            </div>
-            <h3 class="record-modal-title" style="color: #16a34a;">Record Moved to Archives</h3>
-            <p class="record-modal-desc" style="margin-bottom: 20px;">
-              The medical record has been archived and moved to the Archives section.
-            </p>
-            <div class="record-modal-actions" style="justify-content: center;">
-              <button type="button" class="record-modal-btn success-ok" onclick="handleAfterDeleteRedirect()">OK</button>
-            </div>
-          </div>
-        </div>
-
       </div>
     </main>
+  </div>
+
+  <!-- ── 1. Delete Confirmation Modal ── -->
+  <div id="delete-confirm-modal" data-spa-modal="true" class="record-modal-overlay modal-overlay" style="display: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-icon-wrap warning">
+        <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: currentColor;">
+          <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+        </svg>
+      </div>
+      <h3 class="record-modal-title">Delete Patient Record</h3>
+      <p class="record-modal-desc" style="margin-bottom: 24px;">
+        Are you sure you want to delete this record? This medical document will be removed from the patient chart and moved to Archives.
+      </p>
+
+      <div class="record-modal-actions">
+        <button type="button" class="record-modal-btn cancel" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="record-modal-btn confirm" id="btn-confirm-delete-action" onclick="confirmDeleteRecord()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. Delete Loading Modal ── -->
+  <div id="delete-loading-modal" data-spa-modal="true" class="record-modal-overlay modal-overlay" style="display: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-spinner"></div>
+      <h3 class="record-modal-title" style="margin-top: 14px;">Moving to Archives...</h3>
+      <p class="record-modal-desc" style="margin-bottom: 0;">
+        Please wait while the medical record is being moved to Archives...
+      </p>
+    </div>
+  </div>
+
+  <!-- ── 3. Delete Success Modal ── -->
+  <div id="delete-success-modal" data-spa-modal="true" class="record-modal-overlay modal-overlay" style="display: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-icon-wrap success">
+        <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </div>
+      <h3 class="record-modal-title" style="color: #16a34a;">Record Moved to Archives</h3>
+      <p class="record-modal-desc" style="margin-bottom: 20px;">
+        The medical record has been archived and moved to the Archives section.
+      </p>
+      <div class="record-modal-actions" style="justify-content: center;">
+        <button type="button" class="record-modal-btn success-ok" onclick="handleAfterDeleteRedirect()">OK</button>
+      </div>
+    </div>
   </div>
 
   <script src="/js/toast.js"></script>
@@ -1246,10 +1246,24 @@
         diet_risk: v.diet_risk || 'NO',
 
         // Medical Certificate
-        exam_date: v.exam_date || v.consultation_date || '',
+        date: v.date || v.exam_date || v.consultation_date || '',
+        exam_date: v.exam_date || v.date || v.consultation_date || '',
+        exam_time: v.exam_time || '',
+        occupation: v.occupation || demo.occupation || p.occupation || '',
+        civil_status: v.civil_status || demo.civil_status || p.civil_status || 'Single',
+        relevant_history: v.relevant_history || v.history_present_illness || '',
+        physical_examination: v.physical_examination || v.physical_exam_findings || '',
+        recommendations_rest: Boolean(v.recommendations_rest || (v.recommendations && v.recommendations.rest)),
+        recommendations_medication: Boolean(v.recommendations_medication || (v.recommendations && v.recommendations.medication)),
+        recommendations_further_exam: Boolean(v.recommendations_further_exam || (v.recommendations && v.recommendations.further_examination)),
+        recommendations_referral: Boolean(v.recommendations_referral || (v.recommendations && v.recommendations.referral)),
+        recommendations_other: Boolean(v.recommendations_other || (v.recommendations && v.recommendations.other)),
+        recommendations_other_specify: v.recommendations_other_specify || (v.recommendations && v.recommendations.other_specify) || '',
+        medical_certification: v.medical_certification || v.medical_opinion || (v.medical_opinion && v.medical_opinion.medical_certification) || '',
+        remarks: v.remarks || (v.medical_opinion && v.medical_opinion.remarks) || '',
         symptoms: v.symptoms || '',
-        medical_opinion: v.medical_opinion || '',
-        license_no: v.license_no || ''
+        medical_opinion: v.medical_opinion || v.medical_certification || '',
+        license_no: v.license_no || (v.physician_details && v.physician_details.license_no) || ''
       };
     }
 
@@ -2099,7 +2113,7 @@
       v.fh_heart_attack = v.fh_heart_attack ?? Boolean(fh.heart_attack);
       v.fh_dm = v.fh_dm ?? Boolean(fh.dm || fh.diabetes_mellitus);
       v.fh_asthma = v.fh_asthma ?? Boolean(fh.asthma);
-      v.fh_cancer = v.fh_cancer ?? Boolean(typeof fh.cancer === 'object' ? fh.cancer.has : fh.cancer);
+      v.fh_cancer = v.fh_cancer ?? Boolean((fh.cancer && typeof fh.cancer === 'object') ? fh.cancer.has : fh.cancer);
       v.fh_kidney_disease = v.fh_kidney_disease ?? Boolean(fh.kidney_disease);
       v.co_morbid = v.co_morbid || cb.co_morbid || '';
       v.allergy = v.allergy || cb.allergy || pmh.allergy || '';
@@ -2181,17 +2195,17 @@
       // Back Page Past Medical History
       v.pmh_allergy = v.pmh_allergy || pmh.allergy || v.allergy || '';
       v.pmh_asthma = v.pmh_asthma ?? Boolean(pmh.asthma);
-      v.pmh_cancer = v.pmh_cancer ?? Boolean(typeof pmh.cancer === 'object' ? pmh.cancer.has : pmh.cancer);
+      v.pmh_cancer = v.pmh_cancer ?? Boolean((pmh.cancer && typeof pmh.cancer === 'object') ? pmh.cancer.has : pmh.cancer);
       v.pmh_cancer_organ = v.pmh_cancer_organ || (pmh.cancer && pmh.cancer.organ) || '';
       v.pmh_cerebrovascular = v.pmh_cerebrovascular ?? Boolean(pmh.cerebrovascular_disease);
       v.pmh_cad = v.pmh_cad ?? Boolean(pmh.coronary_artery_disease);
       v.pmh_diabetes = v.pmh_diabetes ?? Boolean(pmh.diabetes_mellitus);
       v.pmh_emphysema = v.pmh_emphysema ?? Boolean(pmh.emphysema);
       v.pmh_epilepsy = v.pmh_epilepsy ?? Boolean(pmh.epilepsy_seizure_disorder);
-      v.pmh_hepatitis = v.pmh_hepatitis ?? Boolean(typeof pmh.hepatitis === 'object' ? pmh.hepatitis.has : pmh.hepatitis);
+      v.pmh_hepatitis = v.pmh_hepatitis ?? Boolean((pmh.hepatitis && typeof pmh.hepatitis === 'object') ? pmh.hepatitis.has : pmh.hepatitis);
       v.pmh_hepatitis_type = v.pmh_hepatitis_type || (pmh.hepatitis && pmh.hepatitis.type) || '';
       v.pmh_hyperlipidemia = v.pmh_hyperlipidemia ?? Boolean(pmh.hyperlipidemia);
-      v.pmh_hypertension = v.pmh_hypertension ?? Boolean(typeof pmh.hypertension === 'object' ? pmh.hypertension.has : pmh.hypertension);
+      v.pmh_hypertension = v.pmh_hypertension ?? Boolean((pmh.hypertension && typeof pmh.hypertension === 'object') ? pmh.hypertension.has : pmh.hypertension);
       v.pmh_hypertension_bp = v.pmh_hypertension_bp || (pmh.hypertension && pmh.hypertension.highest_bp) || '';
       v.pmh_pud = v.pmh_pud ?? Boolean(pmh.peptic_ulcer_disease);
       v.pmh_pneumonia = v.pmh_pneumonia ?? Boolean(pmh.pneumonia);
@@ -2208,17 +2222,17 @@
       // Back Page Family History
       v.fh2_allergy = v.fh2_allergy || (fh.allergy && typeof fh.allergy === 'string' ? fh.allergy : '') || '';
       v.fh2_asthma = v.fh2_asthma ?? Boolean(fh.asthma);
-      v.fh2_cancer = v.fh2_cancer ?? Boolean(typeof fh.cancer === 'object' ? fh.cancer.has : fh.cancer);
+      v.fh2_cancer = v.fh2_cancer ?? Boolean((fh.cancer && typeof fh.cancer === 'object') ? fh.cancer.has : fh.cancer);
       v.fh2_cancer_organ = v.fh2_cancer_organ || (fh.cancer && fh.cancer.organ) || '';
       v.fh2_cerebrovascular = v.fh2_cerebrovascular ?? Boolean(fh.cerebrovascular_disease);
       v.fh2_cad = v.fh2_cad ?? Boolean(fh.coronary_artery_disease);
       v.fh2_diabetes = v.fh2_diabetes ?? Boolean(fh.diabetes_mellitus);
       v.fh2_emphysema = v.fh2_emphysema ?? Boolean(fh.emphysema);
       v.fh2_epilepsy = v.fh2_epilepsy ?? Boolean(fh.epilepsy_seizure_disorder);
-      v.fh2_hepatitis = v.fh2_hepatitis ?? Boolean(typeof fh.hepatitis === 'object' ? fh.hepatitis.has : fh.hepatitis);
+      v.fh2_hepatitis = v.fh2_hepatitis ?? Boolean((fh.hepatitis && typeof fh.hepatitis === 'object') ? fh.hepatitis.has : fh.hepatitis);
       v.fh2_hepatitis_type = v.fh2_hepatitis_type || (fh.hepatitis && fh.hepatitis.type) || '';
       v.fh2_hyperlipidemia = v.fh2_hyperlipidemia ?? Boolean(fh.hyperlipidemia);
-      v.fh2_hypertension = v.fh2_hypertension ?? Boolean(typeof fh.hypertension === 'object' ? fh.hypertension.has : fh.hypertension);
+      v.fh2_hypertension = v.fh2_hypertension ?? Boolean((fh.hypertension && typeof fh.hypertension === 'object') ? fh.hypertension.has : fh.hypertension);
       v.fh2_hypertension_bp = v.fh2_hypertension_bp || (fh.hypertension && fh.hypertension.highest_bp) || '';
       v.fh2_pud = v.fh2_pud ?? Boolean(fh.peptic_ulcer_disease);
       v.fh2_pneumonia = v.fh2_pneumonia ?? Boolean(fh.pneumonia);
@@ -2909,8 +2923,9 @@
     }
 
 
-    // 6. Medical Certificate
-        function renderMedCertSheet(v) {
+    // 6. Medical Certificate (Paete RHU Medical Certificate)
+    function renderMedCertSheet(values) {
+      const v = values || {};
       return `
         <div class="rhu-sheet-container">
           <div class="rhu-facility-header">
@@ -2918,7 +2933,7 @@
             <div class="rhu-gov">Province of Laguna</div>
             <div class="rhu-gov">Municipality of Paete</div>
             <div class="rhu-unit">PAETE RURAL HEALTH UNIT</div>
-            <div class="rhu-addr">2436 F. Sano Street, Brgy. Mayloong, Paete, Laguna</div>
+            <div class="rhu-addr">2-058 F. Sario Street, Brgy. Maytoong, Paete, Laguna</div>
           </div>
           <div class="rhu-divider"></div>
           <div class="rhu-sheet-title">MEDICAL CERTIFICATE</div>
@@ -2928,62 +2943,155 @@
           <div class="rhu-grid-box">
             <div class="rhu-row">
               <div class="rhu-cell" style="flex: 2.5;">
-                <span class="rhu-cell-label">Patient Name:</span>
-                <input type="text" name="patient_name" class="rhu-input-underline" value="${escapeHtml(v.patient_name || '')}">
+                <span class="rhu-cell-label">Name (Last, First, Middle):</span>
+                <input type="text" name="patient_name" class="rhu-input-underline" value="${escapeHtml(v.patient_name || v.name || '')}" placeholder="Santos, Mark Angelo, Dela Cruz">
               </div>
+              <div class="rhu-cell" style="flex: 1.2;">
+                <span class="rhu-cell-label">Date:</span>
+                <input type="text" name="date" class="rhu-input-underline" value="${escapeHtml(v.date || v.exam_date || v.consultation_date || '')}" placeholder="November 6, 2026">
+              </div>
+            </div>
+            <div class="rhu-row">
               <div class="rhu-cell" style="flex: 0.8;">
                 <span class="rhu-cell-label">Age:</span>
-                <input type="number" name="age" class="rhu-input-underline" value="${escapeHtml(v.age || '')}">
+                <input type="text" name="age" class="rhu-input-underline" value="${escapeHtml(v.age || '')}" placeholder="27 years old">
               </div>
-              <div class="rhu-cell" style="flex: 1;">
+              <div class="rhu-cell" style="flex: 1.4;">
                 <span class="rhu-cell-label">Sex:</span>
-                <input type="text" name="sex" class="rhu-input-underline" value="${escapeHtml(v.sex || 'Male')}">
+                <div style="display: flex; gap: 14px; margin-top: 3px;">
+                  <label class="rhu-check-label"><input type="radio" name="sex" value="Male" ${(v.sex === 'Male' || !v.sex) ? 'checked' : ''}> Male</label>
+                  <label class="rhu-check-label"><input type="radio" name="sex" value="Female" ${v.sex === 'Female' ? 'checked' : ''}> Female</label>
+                </div>
+              </div>
+              <div class="rhu-cell" style="flex: 1.3;">
+                <span class="rhu-cell-label">Civil Status:</span>
+                <input type="text" name="civil_status" class="rhu-input-underline" value="${escapeHtml(v.civil_status || 'Single')}" placeholder="Single / Married">
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 2.5;">
+                <span class="rhu-cell-label">Address:</span>
+                <input type="text" name="address" class="rhu-input-underline" value="${escapeHtml(v.address || '')}" placeholder="Brgy. Ilaya, Paete, Laguna">
+              </div>
+              <div class="rhu-cell" style="flex: 1.2;">
+                <span class="rhu-cell-label">Contact No.:</span>
+                <input type="text" name="contact_number" class="rhu-input-underline" value="${escapeHtml(v.contact_number || v.contact_no || '')}" placeholder="0917-543-2189">
               </div>
             </div>
             <div class="rhu-row">
               <div class="rhu-cell" style="flex: 1;">
-                <span class="rhu-cell-label">Address:</span>
-                <input type="text" name="address" class="rhu-input-underline" value="${escapeHtml(v.address || '')}">
+                <span class="rhu-cell-label">Occupation:</span>
+                <input type="text" name="occupation" class="rhu-input-underline" value="${escapeHtml(v.occupation || '')}" placeholder="Office Staff">
               </div>
             </div>
           </div>
 
-          <!-- 2. CLINICAL FINDINGS -->
-          <div class="rhu-section-bar">2. CLINICAL FINDINGS &amp; DIAGNOSIS:</div>
+          <!-- 2. EXAMINATION DETAILS -->
+          <div class="rhu-section-bar">2. EXAMINATION DETAILS:</div>
           <div class="rhu-grid-box">
             <div class="rhu-row">
-              <div class="rhu-cell" style="flex: 1.2;">
-                <span class="rhu-cell-label">Examination Date:</span>
-                <input type="text" name="exam_date" class="rhu-input-underline" value="${escapeHtml(v.exam_date || v.consultation_date || '')}">
-              </div>
-              <div class="rhu-cell" style="flex: 2;">
-                <span class="rhu-cell-label">Diagnosis:</span>
-                <input type="text" name="diagnosis" class="rhu-input-underline" value="${escapeHtml(v.diagnosis || '')}">
-              </div>
-            </div>
-            <div class="rhu-row">
-              <div class="rhu-cell" style="flex: 1;">
-                <span class="rhu-cell-label">Symptoms &amp; Clinical Remarks:</span>
-                <textarea name="symptoms" rows="2" class="rhu-textarea-box">${escapeHtml(v.symptoms || '')}</textarea>
-              </div>
-            </div>
-            <div class="rhu-row">
-              <div class="rhu-cell" style="flex: 1;">
-                <span class="rhu-cell-label">Medical Opinion / Bed Rest Recommendations:</span>
-                <textarea name="medical_opinion" rows="2" class="rhu-textarea-box">${escapeHtml(v.medical_opinion || '')}</textarea>
-              </div>
-            </div>
-            <div class="rhu-row">
               <div class="rhu-cell" style="flex: 1.5;">
-                <span class="rhu-cell-label">Attending Physician:</span>
-                <input type="text" name="attending_provider" class="rhu-input-underline" value="${escapeHtml(v.attending_provider || '')}">
+                <span class="rhu-cell-label">Date of Examination:</span>
+                <input type="text" name="exam_date" class="rhu-input-underline" value="${escapeHtml(v.exam_date || v.date || v.consultation_date || '')}" placeholder="November 6, 2026">
               </div>
               <div class="rhu-cell" style="flex: 1;">
-                <span class="rhu-cell-label">PRC License No.:</span>
-                <input type="text" name="license_no" class="rhu-input-underline" value="${escapeHtml(v.license_no || '')}">
+                <span class="rhu-cell-label">Time:</span>
+                <input type="text" name="exam_time" class="rhu-input-underline" value="${escapeHtml(v.exam_time || '')}" placeholder="10:15 AM">
               </div>
             </div>
           </div>
+
+          <!-- 3. CLINICAL FINDINGS -->
+          <div class="rhu-section-bar">3. CLINICAL FINDINGS:</div>
+          <div class="rhu-grid-box">
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Chief Complaint:</span>
+                <textarea name="chief_complaint" rows="2" class="rhu-textarea-box" placeholder="Cough and colds for 3 days with mild sore throat...">${escapeHtml(v.chief_complaint || '')}</textarea>
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Relevant History:</span>
+                <textarea name="relevant_history" rows="2" class="rhu-textarea-box" placeholder="Started with nasal congestion, followed by non-productive cough...">${escapeHtml(v.relevant_history || v.history_present_illness || '')}</textarea>
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Physical Examination Findings:</span>
+                <textarea name="physical_examination" rows="2" class="rhu-textarea-box" placeholder="Awake, ambulatory, not in distress...">${escapeHtml(v.physical_examination || '')}</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. VITAL SIGNS -->
+          <div class="rhu-section-bar">4. VITAL SIGNS:</div>
+          <table class="rhu-table">
+            <thead>
+              <tr>
+                <th>BP (mmHg)</th>
+                <th>PR (bpm)</th>
+                <th>RR (cpm)</th>
+                <th>Temp (°C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" name="blood_pressure" value="${escapeHtml(v.blood_pressure || v.bp || '')}" placeholder="118/76"></td>
+                <td><input type="text" name="pulse_rate" value="${escapeHtml(v.pulse_rate || v.pr || '')}" placeholder="82"></td>
+                <td><input type="text" name="respiratory_rate" value="${escapeHtml(v.respiratory_rate || v.rr || '')}" placeholder="18"></td>
+                <td><input type="text" name="temperature" value="${escapeHtml(v.temperature || v.temp || '')}" placeholder="37.5"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 5. DIAGNOSIS / IMPRESSION -->
+          <div class="rhu-section-bar">5. DIAGNOSIS / IMPRESSION:</div>
+          <div class="rhu-grid-box">
+            <textarea name="diagnosis" rows="2" class="rhu-textarea-box" placeholder="Acute Upper Respiratory Tract Infection (URTI)...">${escapeHtml(v.diagnosis || '')}</textarea>
+          </div>
+
+          <!-- 6. RECOMMENDATIONS -->
+          <div class="rhu-section-bar">6. RECOMMENDATIONS:</div>
+          <div class="rhu-grid-box" style="padding: 8px 12px;">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; margin-bottom: 6px;">
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_rest" ${v.recommendations_rest ? 'checked' : ''}> Rest</label>
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_medication" ${v.recommendations_medication ? 'checked' : ''}> Medication</label>
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_further_exam" ${v.recommendations_further_exam ? 'checked' : ''}> Further Examination</label>
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_referral" ${v.recommendations_referral ? 'checked' : ''}> Referral</label>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+              <label class="rhu-check-label" style="white-space: nowrap;"><input type="checkbox" name="recommendations_other" ${v.recommendations_other ? 'checked' : ''}> Other / Specify:</label>
+              <input type="text" name="recommendations_other_specify" class="rhu-input-underline" style="flex: 1;" value="${escapeHtml(v.recommendations_other_specify || '')}" placeholder="Specify recommendation...">
+            </div>
+          </div>
+
+          <!-- 7. MEDICAL CERTIFICATION -->
+          <div class="rhu-section-bar">7. MEDICAL CERTIFICATION:</div>
+          <div class="rhu-grid-box">
+            <textarea name="medical_certification" rows="3" class="rhu-textarea-box" placeholder="This is to certify that the above-named patient was examined at the Paete Rural Health Unit on the date stated above and was found to be...">${escapeHtml(v.medical_certification || v.medical_opinion || '')}</textarea>
+          </div>
+
+          <!-- 8. REMARKS -->
+          <div class="rhu-section-bar">8. REMARKS:</div>
+          <div class="rhu-grid-box">
+            <textarea name="remarks" rows="2" class="rhu-textarea-box" placeholder="Advised to take prescribed medications, increase oral fluid intake, and return to the RHU...">${escapeHtml(v.remarks || '')}</textarea>
+          </div>
+
+          <!-- PHYSICIAN SIGNATURE & LICENSE -->
+          <div class="rhu-grid-box" style="margin-top: 6px;">
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1.5;">
+                <span class="rhu-cell-label">Attending Physician:</span>
+                <input type="text" name="attending_provider" class="rhu-input-underline" value="${escapeHtml(v.attending_provider || v.attending_physician || '')}" placeholder="Dr. Juanita Reyes, M.D.">
+              </div>
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">PRC License No.:</span>
+                <input type="text" name="license_no" class="rhu-input-underline" value="${escapeHtml(v.license_no || '')}" placeholder="0123456">
+              </div>
+            </div>
+          </div>
+
         </div>
       `;
     }

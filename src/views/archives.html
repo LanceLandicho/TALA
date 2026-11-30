@@ -501,56 +501,56 @@
           </div>
         </div>
       </div>
-
-      <!-- ── 1. Archives Confirmation Modal ── -->
-      <div id="archives-confirm-modal" class="record-modal-overlay hidden" style="display: none; pointer-events: none;">
-        <div class="record-modal-card">
-          <div id="archives-confirm-icon" class="record-modal-icon-wrap warning">
-            <svg id="archives-confirm-icon-svg" viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: currentColor;">
-              <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-            </svg>
-          </div>
-          <h3 id="archives-confirm-title" class="record-modal-title">Confirm Action</h3>
-          <p id="archives-confirm-desc" class="record-modal-desc" style="margin-bottom: 24px;">
-            Are you sure you want to proceed?
-          </p>
-
-          <div class="record-modal-actions">
-            <button type="button" class="record-modal-btn cancel" onclick="closeArchivesConfirmModal()">Cancel</button>
-            <button type="button" class="record-modal-btn confirm-danger" id="archives-confirm-action-btn" onclick="executeArchivesConfirmedAction()">Confirm</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 2. Archives Loading Modal ── -->
-      <div id="archives-loading-modal" class="record-modal-overlay hidden" style="display: none; pointer-events: none;">
-        <div class="record-modal-card">
-          <div class="record-modal-spinner" id="archives-loading-spinner"></div>
-          <h3 id="archives-loading-title" class="record-modal-title" style="margin-top: 14px;">Processing...</h3>
-          <p id="archives-loading-desc" class="record-modal-desc" style="margin-bottom: 0;">
-            Please wait while your request is being processed...
-          </p>
-        </div>
-      </div>
-
-      <!-- ── 3. Archives Success Modal ── -->
-      <div id="archives-success-modal" class="record-modal-overlay hidden" style="display: none; pointer-events: none;">
-        <div class="record-modal-card">
-          <div class="record-modal-icon-wrap success">
-            <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
-              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-            </svg>
-          </div>
-          <h3 id="archives-success-title" class="record-modal-title" style="color: #16a34a;">Success</h3>
-          <p id="archives-success-desc" class="record-modal-desc" style="margin-bottom: 20px;">
-            The action completed successfully.
-          </p>
-          <div class="record-modal-actions" style="justify-content: center;">
-            <button type="button" class="record-modal-btn success-ok" onclick="closeArchivesSuccessModal()">OK</button>
-          </div>
-        </div>
-      </div>
     </main>
+  </div>
+
+  <!-- ── 1. Archives Confirmation Modal ── -->
+  <div id="archives-confirm-modal" data-spa-modal="true" class="record-modal-overlay hidden" style="display: none; pointer-events: none;">
+    <div class="record-modal-card">
+      <div id="archives-confirm-icon" class="record-modal-icon-wrap warning">
+        <svg id="archives-confirm-icon-svg" viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: currentColor;">
+          <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+        </svg>
+      </div>
+      <h3 id="archives-confirm-title" class="record-modal-title">Confirm Action</h3>
+      <p id="archives-confirm-desc" class="record-modal-desc" style="margin-bottom: 24px;">
+        Are you sure you want to proceed?
+      </p>
+
+      <div class="record-modal-actions">
+        <button type="button" class="record-modal-btn cancel" onclick="closeArchivesConfirmModal()">Cancel</button>
+        <button type="button" class="record-modal-btn confirm-danger" id="archives-confirm-action-btn" onclick="executeArchivesConfirmedAction()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. Archives Loading Modal ── -->
+  <div id="archives-loading-modal" data-spa-modal="true" class="record-modal-overlay hidden" style="display: none; pointer-events: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-spinner" id="archives-loading-spinner"></div>
+      <h3 id="archives-loading-title" class="record-modal-title" style="margin-top: 14px;">Processing...</h3>
+      <p id="archives-loading-desc" class="record-modal-desc" style="margin-bottom: 0;">
+        Please wait while your request is being processed...
+      </p>
+    </div>
+  </div>
+
+  <!-- ── 3. Archives Success Modal ── -->
+  <div id="archives-success-modal" data-spa-modal="true" class="record-modal-overlay hidden" style="display: none; pointer-events: none;">
+    <div class="record-modal-card">
+      <div class="record-modal-icon-wrap success">
+        <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </div>
+      <h3 id="archives-success-title" class="record-modal-title" style="color: #16a34a;">Success</h3>
+      <p id="archives-success-desc" class="record-modal-desc" style="margin-bottom: 20px;">
+        The action completed successfully.
+      </p>
+      <div class="record-modal-actions" style="justify-content: center;">
+        <button type="button" class="record-modal-btn success-ok" onclick="closeArchivesSuccessModal()">OK</button>
+      </div>
+    </div>
   </div>
 
   <script src="/js/toast.js"></script>

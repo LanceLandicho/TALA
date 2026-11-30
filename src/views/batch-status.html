@@ -276,77 +276,77 @@
           </table>
         </div>
       </div>
+    </main>
+  </div>
 
-      <!-- Batch Upload Modal -->
-      <div id="batch-upload-modal" style="display: none; position: fixed; inset: 0; z-index: 99999; align-items: center; justify-content: center; padding: 20px;">
-        <div id="modal-backdrop" style="position: absolute; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); transition: opacity 0.2s;"></div>
-        
-        <div class="modal-content-animated" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); max-width: 620px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;">
-          
-          <!-- Modal Header -->
-          <div style="padding: 18px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #f8fafc;">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <div style="width: 38px; height: 38px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
-              </div>
-              <div>
-                <h3 style="font-size: 16px; font-weight: 800; color: #1e293b; margin: 0;">Upload Documents</h3>
-                <p style="font-size: 12px; color: #64748b; margin: 2px 0 0;">Upload scanned health records for AI digitization</p>
-              </div>
-            </div>
-            <button type="button" onclick="closeBatchUploadModal()" style="background: none; border: none; font-size: 24px; color: #94a3b8; cursor: pointer; padding: 4px; border-radius: 6px; line-height: 1; transition: color 0.15s;" onmouseover="this.style.color='#1e293b'" onmouseout="this.style.color='#94a3b8'" title="Close">&times;</button>
+  <!-- Batch Upload Modal -->
+  <div id="batch-upload-modal" data-spa-modal="true" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 99999; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div id="modal-backdrop" style="position: absolute; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); transition: opacity 0.2s;"></div>
+    
+    <div class="modal-content-animated" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); max-width: 620px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;">
+      
+      <!-- Modal Header -->
+      <div style="padding: 18px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #f8fafc;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
           </div>
-
-          <!-- Modal Body -->
-          <div style="padding: 20px 24px; overflow-y: auto; max-height: calc(90vh - 145px);">
-            <!-- Dropzone -->
-            <div class="dropzone-container" id="modal-dropzone">
-              <input type="file" id="modal-file-input" multiple accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
-              <div style="width: 48px; height: 48px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
-                <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: currentColor;">
-                  <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
-                </svg>
-              </div>
-              <h4 style="font-size: 14.5px; font-weight: 800; color: #1e293b; margin: 0 0 4px;">Drag and drop scanned documents here</h4>
-              <p style="font-size: 12px; color: #64748b; margin: 0 0 12px;">Supported: PDF, PNG, JPG (Up to 25 files, max 20MB per file)</p>
-              <button type="button" class="btn-pill btn-pill-secondary" onclick="document.getElementById('modal-file-input').click();">
-                Browse Files
-              </button>
-            </div>
-
-            <!-- Pre-upload File List Preview -->
-            <div id="modal-file-list-section" style="display: none; margin-top: 18px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-                <h5 style="font-size: 13px; font-weight: 800; color: #1e293b; margin: 0;">
-                  Selected Documents (<span id="modal-selected-count">0</span>/25)
-                </h5>
-                <button type="button" class="btn-pill btn-pill-secondary" style="font-size: 11px !important; padding: 3px 10px !important;" onclick="clearModalFiles()">
-                  Clear All
-                </button>
-              </div>
-
-              <div id="modal-file-items-container" style="max-height: 200px; overflow-y: auto; padding-right: 4px;"></div>
-
-              <!-- Problem summary box if any invalid files found -->
-              <div id="modal-problems-container" style="display: none;" class="problem-alert-box">
-                <div style="font-weight: 800; color: #b91c1c; font-size: 12px; margin-bottom: 4px;">Upload Problems Detected:</div>
-                <ul id="modal-problems-list" style="margin: 0; padding-left: 18px; font-size: 11.5px; color: #991b1b;"></ul>
-              </div>
-            </div>
+          <div>
+            <h3 style="font-size: 16px; font-weight: 800; color: #1e293b; margin: 0;">Upload Documents</h3>
+            <p style="font-size: 12px; color: #64748b; margin: 2px 0 0;">Upload scanned health records for AI digitization</p>
           </div>
+        </div>
+        <button type="button" onclick="closeBatchUploadModal()" style="background: none; border: none; font-size: 24px; color: #94a3b8; cursor: pointer; padding: 4px; border-radius: 6px; line-height: 1; transition: color 0.15s;" onmouseover="this.style.color='#1e293b'" onmouseout="this.style.color='#94a3b8'" title="Close">&times;</button>
+      </div>
 
-          <!-- Modal Footer -->
-          <div style="padding: 14px 24px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; background: #f8fafc;">
-            <button type="button" class="btn-pill btn-pill-secondary" onclick="closeBatchUploadModal()">Cancel</button>
-            <button type="button" id="modal-start-batch-btn" class="btn-pill btn-pill-primary" onclick="submitModalBatchUpload()">
-              <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
-              Start Batch OCR &amp; AI Processing
+      <!-- Modal Body -->
+      <div style="padding: 20px 24px; overflow-y: auto; max-height: calc(90vh - 145px);">
+        <!-- Dropzone -->
+        <div class="dropzone-container" id="modal-dropzone">
+          <input type="file" id="modal-file-input" multiple accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: currentColor;">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+            </svg>
+          </div>
+          <h4 style="font-size: 14.5px; font-weight: 800; color: #1e293b; margin: 0 0 4px;">Drag and drop scanned documents here</h4>
+          <p style="font-size: 12px; color: #64748b; margin: 0 0 12px;">Supported: PDF, PNG, JPG (Up to 25 files, max 20MB per file)</p>
+          <button type="button" class="btn-pill btn-pill-secondary" onclick="document.getElementById('modal-file-input').click();">
+            Browse Files
+          </button>
+        </div>
+
+        <!-- Pre-upload File List Preview -->
+        <div id="modal-file-list-section" style="display: none; margin-top: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <h5 style="font-size: 13px; font-weight: 800; color: #1e293b; margin: 0;">
+              Selected Documents (<span id="modal-selected-count">0</span>/25)
+            </h5>
+            <button type="button" class="btn-pill btn-pill-secondary" style="font-size: 11px !important; padding: 3px 10px !important;" onclick="clearModalFiles()">
+              Clear All
             </button>
           </div>
 
+          <div id="modal-file-items-container" style="max-height: 200px; overflow-y: auto; padding-right: 4px;"></div>
+
+          <!-- Problem summary box if any invalid files found -->
+          <div id="modal-problems-container" style="display: none;" class="problem-alert-box">
+            <div style="font-weight: 800; color: #b91c1c; font-size: 12px; margin-bottom: 4px;">Upload Problems Detected:</div>
+            <ul id="modal-problems-list" style="margin: 0; padding-left: 18px; font-size: 11.5px; color: #991b1b;"></ul>
+          </div>
         </div>
       </div>
-    </main>
+
+      <!-- Modal Footer -->
+      <div style="padding: 14px 24px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; background: #f8fafc;">
+        <button type="button" class="btn-pill btn-pill-secondary" onclick="closeBatchUploadModal()">Cancel</button>
+        <button type="button" id="modal-start-batch-btn" class="btn-pill btn-pill-primary" onclick="submitModalBatchUpload()">
+          <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+          Start Batch OCR &amp; AI Processing
+        </button>
+      </div>
+
+    </div>
   </div>
 
   <script src="/js/toast.js"></script>

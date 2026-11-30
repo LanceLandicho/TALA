@@ -2354,199 +2354,213 @@
     <div id="manual-medcert-backdrop" style="position: absolute; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);" onclick="closeManualMedCertModal()"></div>
 
     <!-- Modal Dialog Box -->
-    <div style="position: relative; background: #ffffff; width: 100%; max-width: 900px; max-height: 90vh; border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; z-index: 10001; animation: modalSlideUp 0.25s ease-out;">
+    <div style="position: relative; background: #ffffff; width: 100%; max-width: 960px; max-height: 92vh; border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; z-index: 10001; animation: modalSlideUp 0.25s ease-out;">
 
       <!-- Modal Header -->
-      <div style="padding: 16px 24px; background: #1e1b4b; color: #ffffff; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #3730a3;">
+      <div style="padding: 14px 22px; background: #1e293b; color: #ffffff; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0f172a;">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="width: 38px; height: 38px; border-radius: 8px; background: #4f46e5; display: flex; align-items: center; justify-content: center; color: #ffffff;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: #C62828; display: flex; align-items: center; justify-content: center; color: #ffffff;">
             <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm-1 9h-2V9h2v2zm0 4h-2v-2h2v2zm3-6V3.5L18.5 9H16z"/></svg>
           </div>
           <div>
-            <h3 style="margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff;">Issue Medical Certificate (Sertipikong Medikal)</h3>
-            <span style="font-size: 12px; color: #c7d2fe;">PAETE RURAL HEALTH UNIT — Direct Medical Certificate &amp; Clearance Entry</span>
+            <h3 style="margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">PAETE RHU MEDICAL CERTIFICATE</h3>
+            <span style="font-size: 11.5px; color: #cbd5e1;">Rural Health Unit Official Clinical Form Sheet • Direct Manual Entry</span>
           </div>
         </div>
-        <button type="button" onclick="closeManualMedCertModal()" style="background: none; border: none; color: #c7d2fe; font-size: 24px; cursor: pointer; line-height: 1; padding: 4px;" title="Close Modal">&times;</button>
+        <button type="button" onclick="closeManualMedCertModal()" style="background: none; border: none; color: #94a3b8; font-size: 24px; cursor: pointer; line-height: 1; padding: 4px;" title="Close Modal">&times;</button>
       </div>
 
-      <!-- Patient Link & Auto Summary Banner (Optional) -->
-      <div style="padding: 12px 24px; background: #eef2ff; border-bottom: 1.5px solid #c7d2fe;">
-        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-          <label for="manual-medcert-patient-select" style="font-size: 12.5px; font-weight: 800; color: #3730a3; text-transform: uppercase; letter-spacing: 0.04em;">
-            Link to Existing Patient (Opsyonal):
+      <!-- Top Patient Linking Toolbar -->
+      <div style="padding: 10px 20px; background: #f8fafc; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 280px;">
+          <label for="manual-medcert-patient-select" style="font-size: 11.5px; font-weight: 800; color: #334155; text-transform: uppercase; white-space: nowrap;">
+            Link Patient:
           </label>
-          <select id="manual-medcert-patient-select" class="form-select" style="max-width: 420px; font-size: 13px; font-weight: 600; padding: 7px 12px;" onchange="onManualMedCertPatientSelected(this.value)">
-            <option value="">-- Walang Existing Record / Walk-in Patient (Direct Entry) --</option>
+          <select id="manual-medcert-patient-select" class="form-select" style="flex: 1; max-width: 440px; font-size: 12.5px; font-weight: 600; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; outline: none; background: #ffffff;" onchange="onManualMedCertPatientSelected(this.value)">
+            <option value="">-- Direct Form Entry / Walk-in Patient (Unlinked) --</option>
           </select>
-          <span id="manual-medcert-patient-badge" style="display: none; font-size: 12px; font-weight: 700; color: #3730a3; background: #e0e7ff; padding: 4px 10px; border-radius: 20px;"></span>
         </div>
-
-        <!-- Linked Patient Summary Info Card -->
-        <div id="manual-medcert-patient-info-card" style="display: none; margin-top: 10px; padding: 10px 14px; background: #ffffff; border: 1px solid #a5b4fc; border-radius: 8px; font-size: 12px; color: #1e293b;">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;">
-            <div><strong style="color: #4f46e5;">NAME:</strong> <span id="mmcpi-name">-</span></div>
-            <div><strong style="color: #4f46e5;">PATIENT ID:</strong> <span id="mmcpi-id">-</span></div>
-            <div><strong style="color: #4f46e5;">AGE / SEX:</strong> <span id="mmcpi-age">-</span> / <span id="mmcpi-sex">-</span></div>
-            <div><strong style="color: #4f46e5;">BIRTHDAY:</strong> <span id="mmcpi-birthday">-</span></div>
-            <div><strong style="color: #4f46e5;">CONTACT:</strong> <span id="mmcpi-cpno">-</span></div>
-            <div><strong style="color: #4f46e5;">ADDRESS:</strong> <span id="mmcpi-address">-</span></div>
-          </div>
+        <div id="manual-medcert-patient-badge" style="display: none; font-size: 11.5px; font-weight: 700; color: #166534; background: #dcfce7; border: 1px solid #bbf7d0; padding: 4px 10px; border-radius: 20px;">
+          ✓ Linked to Patient
         </div>
       </div>
 
-      <!-- Modal Body (Scrollable Form) -->
-      <div style="flex: 1; overflow-y: auto; padding: 20px 24px; background: #f8fafc;">
-
-        <div class="itr-paper" style="max-width: 820px; margin: 0 auto; background: #ffffff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
-
-          <!-- SECTION 1: IMPORMASYON NG PASYENTE -->
-          <div class="section-header" style="margin-top: 0; background: #312e81; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 800;">
-            === 1. IMPORMASYON NG PASYENTE (PATIENT INFORMATION) ===
+      <!-- Modal Body (Official RHU Paper Sheet) -->
+      <div style="flex: 1; overflow-y: auto; padding: 18px 24px; background: #f1f5f9;">
+        <div class="rhu-sheet-container" style="max-width: 890px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+          <div class="rhu-facility-header">
+            <div class="rhu-gov">Republic of the Philippines</div>
+            <div class="rhu-gov">Province of Laguna</div>
+            <div class="rhu-gov">Municipality of Paete</div>
+            <div class="rhu-unit">PAETE RURAL HEALTH UNIT</div>
+            <div class="rhu-addr">2-058 F. Sario Street, Brgy. Maytoong, Paete, Laguna</div>
           </div>
-          <table style="width: 100%; margin-bottom: 16px; border-collapse: collapse;">
-            <tr>
-              <td colspan="2" style="padding: 8px;">
-                <strong style="color: #b91c1c;">* Buong Pangalan ng Pasyente (Full Name):</strong>
-                <input type="text" id="mmc-patient-name" class="form-control" placeholder="Hal. Juan Dela Cruz (Required)" style="margin-top: 4px; font-size: 13.5px; font-weight: 700; padding: 7px 10px; width: 100%; border: 1.5px solid #cbd5e1;">
-              </td>
-            </tr>
-            <tr>
-              <td style="width: 30%; padding: 8px;">
-                <strong>Edad (Age):</strong>
-                <input type="number" id="mmc-patient-age" class="form-control" placeholder="Hal. 28" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="width: 70%; padding: 8px;">
-                <strong>Kasarian (Sex / Gender):</strong>
-                <select id="mmc-patient-sex" class="form-select" style="margin-top: 4px; font-size: 13px; font-weight: 600; padding: 6px 10px; width: 100%;">
-                  <option value="Male">Lalaki (Male)</option>
-                  <option value="Female">Babae (Female)</option>
-                  <option value="Other">Iba pa (Other)</option>
-                </select>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 8px;">
-                <strong>Contact Number:</strong>
-                <input type="text" id="mmc-patient-contact" class="form-control" placeholder="Hal. 09123456789" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="padding: 8px;">
-                <strong>Tirahan ng Pasyente (Address):</strong>
-                <input type="text" id="mmc-patient-address" class="form-control" placeholder="Hal. Brgy. Maytoong, Paete, Laguna" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-            </tr>
+          <div class="rhu-divider"></div>
+          <div class="rhu-sheet-title">MEDICAL CERTIFICATE</div>
+
+          <!-- 1. PATIENT INFORMATION -->
+          <div class="rhu-section-bar">1. PATIENT INFORMATION:</div>
+          <div class="rhu-grid-box">
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 2.5;">
+                <span class="rhu-cell-label">Name (Last, First, Middle):</span>
+                <input type="text" name="patient_name" id="mmc-patient-name" class="rhu-input-underline" placeholder="Santos, Mark Angelo, Dela Cruz">
+              </div>
+              <div class="rhu-cell" style="flex: 1.2;">
+                <span class="rhu-cell-label">Date:</span>
+                <input type="text" name="date" id="mmc-date" class="rhu-input-underline" placeholder="November 6, 2026">
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 0.8;">
+                <span class="rhu-cell-label">Age:</span>
+                <input type="text" name="age" id="mmc-patient-age" class="rhu-input-underline" placeholder="27 years old">
+              </div>
+              <div class="rhu-cell" style="flex: 1.4;">
+                <span class="rhu-cell-label">Sex:</span>
+                <div style="display: flex; gap: 14px; margin-top: 3px;">
+                  <label class="rhu-check-label"><input type="radio" name="mmc-sex" value="Male" id="mmc-sex-male" checked> Male</label>
+                  <label class="rhu-check-label"><input type="radio" name="mmc-sex" value="Female" id="mmc-sex-female"> Female</label>
+                </div>
+              </div>
+              <div class="rhu-cell" style="flex: 1.3;">
+                <span class="rhu-cell-label">Civil Status:</span>
+                <input type="text" name="civil_status" id="mmc-civil-status" class="rhu-input-underline" value="Single" placeholder="Single / Married">
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 2.5;">
+                <span class="rhu-cell-label">Address:</span>
+                <input type="text" name="address" id="mmc-patient-address" class="rhu-input-underline" placeholder="Brgy. Ilaya, Paete, Laguna">
+              </div>
+              <div class="rhu-cell" style="flex: 1.2;">
+                <span class="rhu-cell-label">Contact No.:</span>
+                <input type="text" name="contact_number" id="mmc-patient-contact" class="rhu-input-underline" placeholder="0917-543-2189">
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Occupation:</span>
+                <input type="text" name="occupation" id="mmc-occupation" class="rhu-input-underline" placeholder="Office Staff">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. EXAMINATION DETAILS -->
+          <div class="rhu-section-bar">2. EXAMINATION DETAILS:</div>
+          <div class="rhu-grid-box">
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1.5;">
+                <span class="rhu-cell-label">Date of Examination:</span>
+                <input type="text" name="exam_date" id="mmc-exam-date" class="rhu-input-underline" placeholder="November 6, 2026">
+              </div>
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Time:</span>
+                <input type="text" name="exam_time" id="mmc-exam-time" class="rhu-input-underline" placeholder="10:15 AM">
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. CLINICAL FINDINGS -->
+          <div class="rhu-section-bar">3. CLINICAL FINDINGS:</div>
+          <div class="rhu-grid-box">
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Chief Complaint:</span>
+                <textarea name="chief_complaint" id="mmc-chief-complaint" rows="2" class="rhu-textarea-box" placeholder="Cough and colds for 3 days with mild sore throat..."></textarea>
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Relevant History:</span>
+                <textarea name="relevant_history" id="mmc-relevant-history" rows="2" class="rhu-textarea-box" placeholder="Started with nasal congestion, followed by non-productive cough..."></textarea>
+              </div>
+            </div>
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">Physical Examination Findings:</span>
+                <textarea name="physical_examination" id="mmc-physical-examination" rows="2" class="rhu-textarea-box" placeholder="Awake, ambulatory, not in distress..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. VITAL SIGNS -->
+          <div class="rhu-section-bar">4. VITAL SIGNS:</div>
+          <table class="rhu-table">
+            <thead>
+              <tr>
+                <th>BP (mmHg)</th>
+                <th>PR (bpm)</th>
+                <th>RR (cpm)</th>
+                <th>Temp (°C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" name="blood_pressure" id="mmc-bp" placeholder="118/76"></td>
+                <td><input type="text" name="pulse_rate" id="mmc-pr" placeholder="82"></td>
+                <td><input type="text" name="respiratory_rate" id="mmc-rr" placeholder="18"></td>
+                <td><input type="text" name="temperature" id="mmc-temp" placeholder="37.5"></td>
+              </tr>
+            </tbody>
           </table>
 
-          <!-- SECTION 2: KLINIKAL NA DETALYE (CLINICAL FINDINGS) -->
-          <div class="section-header" style="background: #312e81; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 800;">
-            === 2. KLINIKAL NA DETALYE (CLINICAL FINDINGS) ===
+          <!-- 5. DIAGNOSIS / IMPRESSION -->
+          <div class="rhu-section-bar">5. DIAGNOSIS / IMPRESSION:</div>
+          <div class="rhu-grid-box">
+            <textarea name="diagnosis" id="mmc-diagnosis" rows="2" class="rhu-textarea-box" placeholder="Acute Upper Respiratory Tract Infection (URTI)..."></textarea>
           </div>
-          <table style="width: 100%; margin-bottom: 16px; border-collapse: collapse;">
-            <tr>
-              <td style="width: 35%; padding: 8px;">
-                <strong>Petsa ng Pagsusuri (Exam Date):</strong>
-                <input type="date" id="mmc-exam-date" class="form-control" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="width: 65%; padding: 8px;">
-                <strong style="color: #b91c1c;">* Diagnosis / Medikal na Kondisyon:</strong>
-                <input type="text" id="mmc-diagnosis" class="form-control" placeholder="Hal. Acute Upper Respiratory Tract Infection (URTI)" style="margin-top: 4px; font-size: 13px; font-weight: 700; padding: 6px 10px; width: 100%; border: 1.5px solid #cbd5e1;">
-              </td>
-            </tr>
-            <tr>
-              <td colspan="2" style="padding: 8px;">
-                <strong>Mga Sintomas / Reklamo (Symptoms &amp; Complaints):</strong>
-                <textarea id="mmc-symptoms" class="form-control" rows="2" placeholder="Hal. Lagnat (38.5°C), tuyong ubo, pananakit ng lalamunan at katawan sa nakalipas na 2 araw." style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;"></textarea>
-              </td>
-            </tr>
-          </table>
 
-          <!-- SECTION 3: REKOMENDASYON NG DOKTOR (MEDICAL OPINION) -->
-          <div class="section-header" style="background: #312e81; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 800;">
-            === 3. REKOMENDASYON NG DOKTOR (MEDICAL OPINION &amp; RECOMMENDATIONS) ===
+          <!-- 6. RECOMMENDATIONS -->
+          <div class="rhu-section-bar">6. RECOMMENDATIONS:</div>
+          <div class="rhu-grid-box" style="padding: 8px 12px;">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; margin-bottom: 6px;">
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_rest" id="mmc-rec-rest"> Rest</label>
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_medication" id="mmc-rec-medication"> Medication</label>
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_further_exam" id="mmc-rec-further-exam"> Further Examination</label>
+              <label class="rhu-check-label"><input type="checkbox" name="recommendations_referral" id="mmc-rec-referral"> Referral</label>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+              <label class="rhu-check-label" style="white-space: nowrap;"><input type="checkbox" name="recommendations_other" id="mmc-rec-other"> Other / Specify:</label>
+              <input type="text" name="recommendations_other_specify" id="mmc-rec-other-specify" class="rhu-input-underline" style="flex: 1;" placeholder="Specify recommendation...">
+            </div>
           </div>
-          <table style="width: 100%; margin-bottom: 16px; border-collapse: collapse;">
-            <tr>
-              <td colspan="2" style="padding: 8px;">
-                <strong>Katayuan / Rekomendasyon (Fitness Status):</strong>
-                <select id="mmc-fitness-status" class="form-select" style="margin-top: 4px; font-size: 13.5px; font-weight: 700; padding: 7px 10px; width: 100%;">
-                  <option value="Fit to Work">Fit to Work (Maaari nang magtrabaho)</option>
-                  <option value="Fit to School / Study">Fit to School / Study (Maaari nang pumasok sa eskwela)</option>
-                  <option value="Needs Rest / Sick Leave">Needs Rest / Sick Leave (Kailangang magpahinga sa bahay)</option>
-                  <option value="Fit to Resume Normal Activities">Fit to Resume Normal Activities (Maaari nang magpatuloy ng mga regular na gawain)</option>
-                  <option value="Fit for Sports / Physical Activities">Fit for Sports / Physical Activities (Medical Clearance sa Palakasan)</option>
-                  <option value="Under Medical Observation">Under Medical Observation (Kasalukuyang inoobserbahan / Gamutan)</option>
-                </select>
-              </td>
-            </tr>
-            <tr>
-              <td style="width: 50%; padding: 8px;">
-                <strong>Bilang ng Araw ng Pahinga (Sick Leave Days):</strong>
-                <input type="number" id="mmc-sick-leave-days" class="form-control" placeholder="Hal. 3 (Araw)" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="width: 50%; padding: 8px;">
-                <strong>Petsa ng Pagbalik (Resume Date):</strong>
-                <input type="date" id="mmc-resume-date" class="form-control" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-            </tr>
-            <tr>
-              <td colspan="2" style="padding: 8px;">
-                <strong>Mga Restriksyon sa Gawain (Activity Restrictions):</strong>
-                <input type="text" id="mmc-restrictions" class="form-control" placeholder="Hal. Iwasan ang pagbubuhat ng mabigat, iwasan ang maalikabok o mausok na kapaligiran." style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-            </tr>
-            <tr>
-              <td colspan="2" style="padding: 8px;">
-                <strong>Iba pang Tagubilin / Paalala (Doctor's Advice):</strong>
-                <textarea id="mmc-remarks" class="form-control" rows="2" placeholder="Hal. Uminom ng gamot ayon sa reseta, uminom ng maraming tubig, at bumalik sa klinika kung magpatuloy ang lagnat." style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;"></textarea>
-              </td>
-            </tr>
-          </table>
 
-          <!-- SECTION 4: PAGPAPATUNAY AT LEGAL NA DETALYE NG DOKTOR -->
-          <div class="section-header" style="background: #312e81; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 800;">
-            === 4. PAGPAPATUNAY AT LEGAL NA DETALYE NG DOKTOR (AUTHENTICATION) ===
+          <!-- 7. MEDICAL CERTIFICATION -->
+          <div class="rhu-section-bar">7. MEDICAL CERTIFICATION:</div>
+          <div class="rhu-grid-box">
+            <textarea name="medical_certification" id="mmc-medical-certification" rows="3" class="rhu-textarea-box" placeholder="This is to certify that the above-named patient was examined at the Paete Rural Health Unit on the date stated above and was found to be..."></textarea>
           </div>
-          <table style="width: 100%; margin-bottom: 6px; border-collapse: collapse;">
-            <tr>
-              <td style="width: 40%; padding: 8px;">
-                <strong>Buong Pangalan ng Lisensyadong Doktor:</strong>
-                <input type="text" id="mmc-physician-name" class="form-control" placeholder="Hal. Dr. Maria Santos, MD" style="margin-top: 4px; font-size: 13px; font-weight: 700; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="width: 30%; padding: 8px;">
-                <strong>PRC License Number:</strong>
-                <input type="text" id="mmc-prc-license" class="form-control" placeholder="Hal. PRC-0123456" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="width: 30%; padding: 8px;">
-                <strong>PTR Number:</strong>
-                <input type="text" id="mmc-ptr-number" class="form-control" placeholder="Hal. PTR-9876543" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 8px;">
-                <strong>Pangalan ng Klinika / RHU:</strong>
-                <input type="text" id="mmc-facility-name" class="form-control" value="PAETE RURAL HEALTH UNIT" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="padding: 8px;">
-                <strong>Address ng Klinika:</strong>
-                <input type="text" id="mmc-facility-address" class="form-control" value="2436 F. Sano Street, Brgy. Mayloong, Paete, Laguna" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-              <td style="padding: 8px;">
-                <strong>Contact Number ng Klinika:</strong>
-                <input type="text" id="mmc-facility-contact" class="form-control" value="(049) 557-0123 / paete_rhu@laguna.gov.ph" style="margin-top: 4px; font-size: 13px; padding: 6px 10px; width: 100%;">
-              </td>
-            </tr>
-          </table>
+
+          <!-- 8. REMARKS -->
+          <div class="rhu-section-bar">8. REMARKS:</div>
+          <div class="rhu-grid-box">
+            <textarea name="remarks" id="mmc-remarks" rows="2" class="rhu-textarea-box" placeholder="Advised to take prescribed medications, increase oral fluid intake, and return to the RHU..."></textarea>
+          </div>
+
+          <!-- PHYSICIAN SIGNATURE & LICENSE -->
+          <div class="rhu-grid-box" style="margin-top: 6px;">
+            <div class="rhu-row">
+              <div class="rhu-cell" style="flex: 1.5;">
+                <span class="rhu-cell-label">Attending Physician:</span>
+                <input type="text" name="attending_provider" id="mmc-attending-provider" class="rhu-input-underline" placeholder="Dr. Juanita Reyes, M.D.">
+              </div>
+              <div class="rhu-cell" style="flex: 1;">
+                <span class="rhu-cell-label">PRC License No.:</span>
+                <input type="text" name="license_no" id="mmc-license-no" class="rhu-input-underline" placeholder="0123456">
+              </div>
+            </div>
+          </div>
 
         </div>
-
       </div>
 
       <!-- Modal Bottom Actions -->
-      <div style="padding: 16px 24px; background: #ffffff; border-top: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
+      <div style="padding: 14px 22px; background: #ffffff; border-top: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
         <button type="button" class="btn-pill btn-pill-secondary" onclick="closeManualMedCertModal()">
           Cancel / Discard
         </button>
-        <button type="button" class="btn-pill" id="btn-save-manual-medcert" style="background: #312e81; color: #ffffff; border: 1.5px solid #312e81; font-weight: 800; padding: 9px 24px;" onclick="submitManualMedCert()">
+        <button type="button" class="btn-pill" id="btn-save-manual-medcert" style="background: #C62828; color: #ffffff; border: 1.5px solid #C62828; font-weight: 800; padding: 9px 24px;" onclick="submitManualMedCert()">
           <span class="btn-text">Save &amp; File Medical Certificate</span>
           <span class="spinner" style="display: none;"></span>
         </button>
@@ -2868,9 +2882,11 @@
 
     </div>
   </div>
+  </main>
+  </div>
 
   <!-- ── 1. Document Archive Confirmation Modal ── -->
-  <div id="doc-delete-confirm-modal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
+  <div id="doc-delete-confirm-modal" data-spa-modal="true" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
     <div style="background: #ffffff; border-radius: 16px; width: 100%; max-width: 480px; padding: 28px 24px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2), 0 10px 10px -5px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; overflow-wrap: anywhere; word-break: break-word;">
       <div style="width: 56px; height: 56px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
         <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: currentColor;">
@@ -2889,7 +2905,7 @@
   </div>
 
   <!-- ── 2. Document Archive Loading Modal ── -->
-  <div id="doc-delete-loading-modal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
+  <div id="doc-delete-loading-modal" data-spa-modal="true" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
     <div style="background: #ffffff; border-radius: 16px; width: 100%; max-width: 480px; padding: 32px 24px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); border: 1px solid #e2e8f0; overflow-wrap: anywhere; word-break: break-word;">
       <div style="width: 44px; height: 44px; border: 4px solid #fecaca; border-top-color: #dc2626; border-radius: 50%; animation: loader-spin 0.8s linear infinite; margin: 0 auto 16px auto;"></div>
       <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; overflow-wrap: anywhere; word-break: break-word;">Moving to Archives...</h3>
@@ -2900,7 +2916,7 @@
   </div>
 
   <!-- ── 3. Document Archive Success Modal ── -->
-  <div id="doc-delete-success-modal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
+  <div id="doc-delete-success-modal" data-spa-modal="true" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
     <div style="background: #ffffff; border-radius: 16px; width: 100%; max-width: 480px; padding: 28px 24px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); border: 1px solid #e2e8f0; overflow-wrap: anywhere; word-break: break-word;">
       <div style="width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
         <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: currentColor;">
@@ -2915,9 +2931,6 @@
         <button type="button" onclick="closeDocSuccessModal()" style="width: 100%; padding: 10px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent; background: #16a34a; color: #ffffff;">OK</button>
       </div>
     </div>
-  </div>
-
-  </main>
   </div>
 
 
@@ -3191,8 +3204,6 @@
           ? `/dashboard/records/batch-review/${encodeURIComponent(reviewItemId)}?from=${encodeURIComponent(window.location.pathname)}`
           : `/dashboard/records/view/${encodeURIComponent(r.id)}?from=${encodeURIComponent(window.location.pathname)}`;
 
-        const isConsultation = currentCategoryKey === 'consultations' || (r.record_type && r.record_type.toUpperCase().includes('CONSULTATION'));
-
         return `
           <tr style="border-bottom: 1px solid #f1f5f9; transition: background 0.15s ease;">
             <td style="padding: 14px; font-weight: 700; color: #1e293b;">
@@ -3229,12 +3240,6 @@
                 <a href="${viewHref}" ${isUnlinked ? 'data-no-spa="true"' : ''} class="btn-pill btn-pill-primary" style="padding: 5px 12px !important; font-size: 11.5px !important;">
                   View Record
                 </a>
-                ${!isConsultation ? `
-                <button type="button" class="btn-pill btn-pill-danger" onclick="openDocDeleteModal('${r.id}', '${escapeHtml((r.file_name || 'Medical Record').replace(/'/g, ''))}')" title="Move to Archives" style="padding: 5px 10px !important; font-size: 11.5px !important; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
-                  <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-                  Delete
-                </button>
-                ` : ''}
               </div>
             </td>
           </tr>
@@ -3252,8 +3257,6 @@
         const viewHref = isUnlinked
           ? `/dashboard/records/batch-review/${encodeURIComponent(reviewItemId)}?from=${encodeURIComponent(window.location.pathname)}`
           : `/dashboard/records/view/${encodeURIComponent(r.id)}?from=${encodeURIComponent(window.location.pathname)}`;
-
-        const isConsultation = currentCategoryKey === 'consultations' || (r.record_type && r.record_type.toUpperCase().includes('CONSULTATION'));
 
         return `
           <div class="doc-card">
@@ -3294,11 +3297,6 @@
               <a href="${viewHref}" ${isUnlinked ? 'data-no-spa="true"' : ''} class="btn-pill btn-pill-primary" style="flex: 1; padding: 6px !important; font-size: 11.5px !important; text-align: center;">
                 View Record
               </a>
-              ${!isConsultation ? `
-              <button type="button" class="btn-pill btn-pill-danger" onclick="openDocDeleteModal('${r.id}', '${escapeHtml((r.file_name || 'Medical Record').replace(/'/g, ''))}')" title="Move to Archives" style="padding: 6px 12px !important; font-size: 11.5px !important; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
-                <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-              </button>
-              ` : ''}
             </div>
           </div>
         `;
@@ -4714,7 +4712,7 @@
 
     // ─── MANUAL MEDICAL CERTIFICATE MODAL LOGIC ───
     async function openManualMedCertModal(preselectPatientId = '') {
-      if (!currentUser || (currentUser.role !== 'RECORDS_STAFF' && currentUser.role !== 'ADMINISTRATIVE_STAFF')) {
+      if (!currentUser || (currentUser.role !== 'RHU_ADMINISTRATOR' && currentUser.role !== 'RECORDS_STAFF' && currentUser.role !== 'ADMINISTRATIVE_STAFF')) {
         if (window.showToast) window.showToast('You are not authorized to create records.', 'warning');
         return;
       }
@@ -4748,11 +4746,29 @@
         }
       }
 
-      // Default Exam Date to today
+      // Default Date & Exam Date to today
+      const todayFormatted = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const dateInput = document.getElementById('mmc-date');
+      if (dateInput && !dateInput.value) dateInput.value = todayFormatted;
+
       const examDateInput = document.getElementById('mmc-exam-date');
-      if (examDateInput && !examDateInput.value) {
-        examDateInput.value = new Date().toISOString().substring(0, 10);
+      if (examDateInput && !examDateInput.value) examDateInput.value = todayFormatted;
+
+      const examTimeInput = document.getElementById('mmc-exam-time');
+      if (examTimeInput && !examTimeInput.value) {
+        const now = new Date();
+        let hours = now.getHours();
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        examTimeInput.value = `${hours}:${minutes} ${ampm}`;
       }
+
+      const physicianInput = document.getElementById('mmc-attending-provider');
+      if (physicianInput && !physicianInput.value) physicianInput.value = 'Dr. Juanita Reyes, M.D.';
+
+      const licenseInput = document.getElementById('mmc-license-no');
+      if (licenseInput && !licenseInput.value) licenseInput.value = '0123456';
     }
 
     function closeManualMedCertModal() {
@@ -4763,16 +4779,15 @@
     }
 
     function onManualMedCertPatientSelected(patientId) {
-      const infoCard = document.getElementById('manual-medcert-patient-info-card');
       const badge = document.getElementById('manual-medcert-patient-badge');
       const pNameInput = document.getElementById('mmc-patient-name');
       const pAgeInput = document.getElementById('mmc-patient-age');
-      const pSexSelect = document.getElementById('mmc-patient-sex');
       const pAddrInput = document.getElementById('mmc-patient-address');
       const pContactInput = document.getElementById('mmc-patient-contact');
+      const pCivilInput = document.getElementById('mmc-civil-status');
+      const pOccInput = document.getElementById('mmc-occupation');
 
       if (!patientId) {
-        if (infoCard) infoCard.style.display = 'none';
         if (badge) badge.style.display = 'none';
         return;
       }
@@ -4780,38 +4795,30 @@
       const p = allPatientsCache.find(pt => pt.id === patientId);
       if (!p) return;
 
-      const pFullName = p.full_name || `${p.first_name || ''} ${p.middle_name ? p.middle_name + ' ' : ''}${p.last_name || ''}`.trim() || p.name || '';
-      const pNum = p.patient_number || p.id.substring(0, 8);
-      const pAge = p.age || (p.birth_date ? calculateAge(p.birth_date) : '-');
-      const pSex = p.gender || p.sex || '-';
-      const pBday = p.birth_date ? p.birth_date.substring(0, 10) : (p.birthday || '-');
-      const pCp = p.contact_number || p.cp_no || '-';
-      const pAddr = p.address || p.barangay || 'Paete, Laguna';
+      const pFullName = p.full_name || `${p.last_name || ''}, ${p.first_name || ''} ${p.middle_name || ''}`.trim() || p.name || '';
+      const pAge = p.age || (p.birth_date ? calculateAge(p.birth_date) : '');
+      const pSex = p.gender || p.sex || 'Male';
+      const pCp = p.contact_number || p.cp_no || '';
+      const pAddr = p.address || p.barangay || 'Brgy. Maytoong, Paete, Laguna';
 
       // Auto-fill form fields
       if (pNameInput) pNameInput.value = pFullName;
-      if (pAgeInput && pAge !== '-') pAgeInput.value = pAge;
-      if (pSexSelect) {
-        if (String(pSex).toLowerCase().includes('female') || String(pSex).toLowerCase() === 'f') pSexSelect.value = 'Female';
-        else if (String(pSex).toLowerCase().includes('male') || String(pSex).toLowerCase() === 'm') pSexSelect.value = 'Male';
-        else pSexSelect.value = 'Other';
+      if (pAgeInput && pAge) {
+        pAgeInput.value = String(pAge).includes('year') ? pAge : `${pAge} years old`;
       }
+      const isFemale = String(pSex).toLowerCase().startsWith('f');
+      const femaleRadio = document.getElementById('mmc-sex-female');
+      const maleRadio = document.getElementById('mmc-sex-male');
+      if (femaleRadio) femaleRadio.checked = isFemale;
+      if (maleRadio) maleRadio.checked = !isFemale;
+
       if (pAddrInput) pAddrInput.value = pAddr;
-      if (pContactInput && pCp !== '-') pContactInput.value = pCp;
+      if (pContactInput && pCp) pContactInput.value = pCp;
+      if (pCivilInput) pCivilInput.value = p.civil_status || 'Single';
+      if (pOccInput) pOccInput.value = p.occupation || '';
 
-      // Update info card
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '-'; };
-      setTxt('mmcpi-name', pFullName);
-      setTxt('mmcpi-id', pNum);
-      setTxt('mmcpi-age', pAge);
-      setTxt('mmcpi-sex', pSex);
-      setTxt('mmcpi-birthday', pBday);
-      setTxt('mmcpi-cpno', pCp);
-      setTxt('mmcpi-address', pAddr);
-
-      if (infoCard) infoCard.style.display = 'block';
       if (badge) {
-        badge.textContent = `Linked: ${pFullName}`;
+        badge.textContent = `✓ Linked: ${pFullName}`;
         badge.style.display = 'inline-block';
       }
     }
@@ -4824,24 +4831,27 @@
       if (badge) badge.style.display = 'none';
 
       const fields = [
-        'mmc-patient-name', 'mmc-patient-age', 'mmc-patient-contact',
-        'mmc-patient-address', 'mmc-diagnosis', 'mmc-symptoms',
-        'mmc-sick-leave-days', 'mmc-resume-date', 'mmc-restrictions',
-        'mmc-remarks', 'mmc-physician-name', 'mmc-prc-license', 'mmc-ptr-number'
+        'mmc-patient-name', 'mmc-date', 'mmc-patient-age', 'mmc-civil-status',
+        'mmc-patient-address', 'mmc-patient-contact', 'mmc-occupation',
+        'mmc-exam-date', 'mmc-exam-time', 'mmc-chief-complaint', 'mmc-relevant-history',
+        'mmc-physical-examination', 'mmc-bp', 'mmc-pr', 'mmc-rr', 'mmc-temp',
+        'mmc-diagnosis', 'mmc-rec-other-specify', 'mmc-medical-certification',
+        'mmc-remarks', 'mmc-attending-provider', 'mmc-license-no'
       ];
       fields.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
 
-      const sexSelect = document.getElementById('mmc-patient-sex');
-      if (sexSelect) sexSelect.value = 'Male';
+      ['mmc-rec-rest', 'mmc-rec-medication', 'mmc-rec-further-exam', 'mmc-rec-referral', 'mmc-rec-other'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
 
-      const fitSelect = document.getElementById('mmc-fitness-status');
-      if (fitSelect) fitSelect.value = 'Fit to Work';
-
-      const infoCard = document.getElementById('manual-medcert-patient-info-card');
-      if (infoCard) infoCard.style.display = 'none';
+      const maleRadio = document.getElementById('mmc-sex-male');
+      const femaleRadio = document.getElementById('mmc-sex-female');
+      if (maleRadio) maleRadio.checked = true;
+      if (femaleRadio) femaleRadio.checked = false;
     }
 
     function collectManualMedCertData() {
@@ -4849,72 +4859,142 @@
         const el = document.getElementById(id);
         return el ? el.value.trim() : '';
       };
+      const getCheck = id => {
+        const el = document.getElementById(id);
+        return el ? Boolean(el.checked) : false;
+      };
 
       const select = document.getElementById('manual-medcert-patient-select');
       const patientId = select ? select.value : '';
       const selectedPatient = allPatientsCache.find(p => p.id === patientId);
 
-      const patientName = getVal('mmc-patient-name') || (selectedPatient ? (selectedPatient.full_name || `${selectedPatient.first_name || ''} ${selectedPatient.last_name || ''}`.trim()) : 'Walk-in Patient');
-      const ageVal = getVal('mmc-patient-age') || (selectedPatient ? selectedPatient.age : '');
-      const sexVal = getVal('mmc-patient-sex') || (selectedPatient ? (selectedPatient.gender || selectedPatient.sex) : 'Male');
+      const patientName = getVal('mmc-patient-name') || (selectedPatient ? (selectedPatient.full_name || `${selectedPatient.last_name || ''}, ${selectedPatient.first_name || ''}`.trim()) : 'Walk-in Patient');
+      const dateVal = getVal('mmc-date') || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const ageVal = getVal('mmc-patient-age') || (selectedPatient ? String(selectedPatient.age) : '');
+      const sexVal = (document.getElementById('mmc-sex-female') && document.getElementById('mmc-sex-female').checked) ? 'Female' : 'Male';
+      const civilStatus = getVal('mmc-civil-status') || (selectedPatient ? selectedPatient.civil_status : 'Single');
       const addrVal = getVal('mmc-patient-address') || (selectedPatient ? (selectedPatient.address || selectedPatient.barangay) : 'Paete, Laguna');
       const contactVal = getVal('mmc-patient-contact') || (selectedPatient ? (selectedPatient.contact_number || selectedPatient.cp_no) : '');
+      const occupation = getVal('mmc-occupation') || (selectedPatient ? selectedPatient.occupation : '');
 
-      const examDate = getVal('mmc-exam-date') || new Date().toISOString().substring(0, 10);
+      const examDate = getVal('mmc-exam-date') || dateVal;
+      const examTime = getVal('mmc-exam-time') || '10:15 AM';
+
+      const chiefComplaint = getVal('mmc-chief-complaint');
+      const relevantHistory = getVal('mmc-relevant-history');
+      const physicalExam = getVal('mmc-physical-examination');
+
+      const bp = getVal('mmc-bp');
+      const pr = getVal('mmc-pr');
+      const rr = getVal('mmc-rr');
+      const temp = getVal('mmc-temp');
+
       const diagnosis = getVal('mmc-diagnosis');
-      const symptoms = getVal('mmc-symptoms');
 
-      const fitnessStatus = getVal('mmc-fitness-status') || 'Fit to Work';
-      const sickLeaveDays = getVal('mmc-sick-leave-days');
-      const resumeDate = getVal('mmc-resume-date');
-      const restrictions = getVal('mmc-restrictions');
+      const recRest = getCheck('mmc-rec-rest');
+      const recMed = getCheck('mmc-rec-medication');
+      const recFurther = getCheck('mmc-rec-further-exam');
+      const recReferral = getCheck('mmc-rec-referral');
+      const recOther = getCheck('mmc-rec-other');
+      const recOtherSpecify = getVal('mmc-rec-other-specify');
+
+      const medCertText = getVal('mmc-medical-certification') || (diagnosis ? `This is to certify that the above-named patient was examined at the Paete Rural Health Unit on the date stated above and was found to be suffering from ${diagnosis}.` : '');
       const remarks = getVal('mmc-remarks');
 
-      const physicianName = getVal('mmc-physician-name') || 'Dr. Maria Santos, MD';
-      const prcLicense = getVal('mmc-prc-license');
-      const ptrNumber = getVal('mmc-ptr-number');
-      const facilityName = getVal('mmc-facility-name') || 'PAETE RURAL HEALTH UNIT';
-      const facilityAddress = getVal('mmc-facility-address') || '2436 F. Sano Street, Brgy. Mayloong, Paete, Laguna';
-      const facilityContact = getVal('mmc-facility-contact') || '(049) 557-0123 / paete_rhu@laguna.gov.ph';
+      const attendingProvider = getVal('mmc-attending-provider') || 'Dr. Juanita Reyes, M.D.';
+      const licenseNo = getVal('mmc-license-no') || '0123456';
 
       return {
+        // Direct flat properties (matches batch-review extracted_data and renderMedCertSheet)
+        patient_name: patientName,
+        date: dateVal,
+        age: ageVal,
+        sex: sexVal,
+        gender: sexVal,
+        civil_status: civilStatus,
+        address: addrVal,
+        contact_number: contactVal,
+        occupation: occupation,
+        exam_date: examDate,
+        exam_time: examTime,
+        consultation_date: examDate,
+        chief_complaint: chiefComplaint,
+        relevant_history: relevantHistory,
+        history_present_illness: relevantHistory,
+        physical_examination: physicalExam,
+        physical_exam_findings: physicalExam,
+        blood_pressure: bp,
+        bp: bp,
+        pulse_rate: pr,
+        pr: pr,
+        respiratory_rate: rr,
+        rr: rr,
+        temperature: temp,
+        temp: temp,
+        diagnosis: diagnosis,
+        recommendations_rest: recRest,
+        recommendations_medication: recMed,
+        recommendations_further_exam: recFurther,
+        recommendations_referral: recReferral,
+        recommendations_other: recOther,
+        recommendations_other_specify: recOtherSpecify,
+        medical_certification: medCertText,
+        medical_opinion: medCertText,
+        remarks: remarks,
+        attending_provider: attendingProvider,
+        attending_physician: attendingProvider,
+        license_no: licenseNo,
+
+        // Standard Nested structure for full compatibility
         header: {
           country: 'Republic of the Philippines',
           province: 'Province of Laguna',
           municipality: 'Municipality of Paete',
-          facility: facilityName,
-          facility_address: facilityAddress,
-          form_title: 'Medical Certificate (Sertipikong Medikal)',
+          facility: 'PAETE RURAL HEALTH UNIT',
+          facility_address: '2-058 F. Sario Street, Brgy. Maytoong, Paete, Laguna',
+          form_title: 'MEDICAL CERTIFICATE',
           record_type: 'MEDICAL_CERTIFICATE'
         },
         patient_demographics: {
           name: patientName,
-          age: ageVal ? parseInt(ageVal, 10) : null,
+          age: ageVal,
           gender: sexVal,
           sex: sexVal,
+          civil_status: civilStatus,
           address: addrVal,
           contact_number: contactVal,
+          occupation: occupation,
           patient_number: selectedPatient ? (selectedPatient.patient_number || '') : ''
         },
         clinical_findings: {
           examination_date: examDate,
-          diagnosis: diagnosis,
-          symptoms: symptoms
+          examination_time: examTime,
+          chief_complaint: chiefComplaint,
+          relevant_history: relevantHistory,
+          physical_examination: physicalExam,
+          diagnosis: diagnosis
+        },
+        vital_signs: {
+          blood_pressure: bp,
+          pulse_rate: pr,
+          respiratory_rate: rr,
+          temperature: temp
+        },
+        recommendations: {
+          rest: recRest,
+          medication: recMed,
+          further_examination: recFurther,
+          referral: recReferral,
+          other: recOther,
+          other_specify: recOtherSpecify
         },
         medical_opinion: {
-          fitness_status: fitnessStatus,
-          sick_leave_days: sickLeaveDays,
-          resume_date: resumeDate,
-          restrictions: restrictions,
+          medical_certification: medCertText,
           remarks: remarks
         },
         physician_details: {
-          physician_name: physicianName,
-          prc_license_number: prcLicense,
-          ptr_number: ptrNumber,
-          facility_name: facilityName,
-          facility_address: facilityAddress,
-          facility_contact: facilityContact
+          attending_provider: attendingProvider,
+          license_no: licenseNo
         }
       };
     }

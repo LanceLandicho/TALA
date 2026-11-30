@@ -471,7 +471,7 @@ function extractStructuredData(rawText, category, ocrResult = {}) {
     data.fh_heart_attack = Boolean(fh.heart_attack);
     data.fh_dm = Boolean(fh.dm || fh.diabetes_mellitus);
     data.fh_asthma = Boolean(fh.asthma);
-    data.fh_cancer = Boolean(typeof fh.cancer === 'object' ? fh.cancer.has : fh.cancer);
+    data.fh_cancer = Boolean((fh.cancer && typeof fh.cancer === 'object') ? fh.cancer.has : fh.cancer);
     data.fh_kidney_disease = Boolean(fh.kidney_disease);
     data.co_morbid = cb.co_morbid || '';
     data.allergy = cb.allergy || pmh.allergy || '';
@@ -575,17 +575,17 @@ function extractStructuredData(rawText, category, ocrResult = {}) {
     // 13. Past Medical History
     data.pmh_allergy = pmh.allergy || data.allergy || '';
     data.pmh_asthma = Boolean(pmh.asthma);
-    data.pmh_cancer = Boolean(typeof pmh.cancer === 'object' ? pmh.cancer.has : pmh.cancer);
+    data.pmh_cancer = Boolean((pmh.cancer && typeof pmh.cancer === 'object') ? pmh.cancer.has : pmh.cancer);
     data.pmh_cancer_organ = (pmh.cancer && pmh.cancer.organ) || '';
     data.pmh_cerebrovascular = Boolean(pmh.cerebrovascular_disease);
     data.pmh_cad = Boolean(pmh.coronary_artery_disease);
     data.pmh_diabetes = Boolean(pmh.diabetes_mellitus);
     data.pmh_emphysema = Boolean(pmh.emphysema);
     data.pmh_epilepsy = Boolean(pmh.epilepsy_seizure_disorder);
-    data.pmh_hepatitis = Boolean(typeof pmh.hepatitis === 'object' ? pmh.hepatitis.has : pmh.hepatitis);
+    data.pmh_hepatitis = Boolean((pmh.hepatitis && typeof pmh.hepatitis === 'object') ? pmh.hepatitis.has : pmh.hepatitis);
     data.pmh_hepatitis_type = (pmh.hepatitis && pmh.hepatitis.type) || '';
     data.pmh_hyperlipidemia = Boolean(pmh.hyperlipidemia);
-    data.pmh_hypertension = Boolean(typeof pmh.hypertension === 'object' ? pmh.hypertension.has : pmh.hypertension);
+    data.pmh_hypertension = Boolean((pmh.hypertension && typeof pmh.hypertension === 'object') ? pmh.hypertension.has : pmh.hypertension);
     data.pmh_hypertension_bp = (pmh.hypertension && pmh.hypertension.highest_bp) || '';
     data.pmh_pud = Boolean(pmh.peptic_ulcer_disease);
     data.pmh_pneumonia = Boolean(pmh.pneumonia);
@@ -602,17 +602,17 @@ function extractStructuredData(rawText, category, ocrResult = {}) {
     // 15. Family History (Back Page)
     data.fh2_allergy = (fh.allergy && typeof fh.allergy === 'string' ? fh.allergy : '') || '';
     data.fh2_asthma = Boolean(fh.asthma);
-    data.fh2_cancer = Boolean(typeof fh.cancer === 'object' ? fh.cancer.has : fh.cancer);
+    data.fh2_cancer = Boolean((fh.cancer && typeof fh.cancer === 'object') ? fh.cancer.has : fh.cancer);
     data.fh2_cancer_organ = (fh.cancer && fh.cancer.organ) || '';
     data.fh2_cerebrovascular = Boolean(fh.cerebrovascular_disease);
     data.fh2_cad = Boolean(fh.coronary_artery_disease);
     data.fh2_diabetes = Boolean(fh.diabetes_mellitus);
     data.fh2_emphysema = Boolean(fh.emphysema);
     data.fh2_epilepsy = Boolean(fh.epilepsy_seizure_disorder);
-    data.fh2_hepatitis = Boolean(typeof fh.hepatitis === 'object' ? fh.hepatitis.has : fh.hepatitis);
+    data.fh2_hepatitis = Boolean((fh.hepatitis && typeof fh.hepatitis === 'object') ? fh.hepatitis.has : fh.hepatitis);
     data.fh2_hepatitis_type = (fh.hepatitis && fh.hepatitis.type) || '';
     data.fh2_hyperlipidemia = Boolean(fh.hyperlipidemia);
-    data.fh2_hypertension = Boolean(typeof fh.hypertension === 'object' ? fh.hypertension.has : fh.hypertension);
+    data.fh2_hypertension = Boolean((fh.hypertension && typeof fh.hypertension === 'object') ? fh.hypertension.has : fh.hypertension);
     data.fh2_hypertension_bp = (fh.hypertension && fh.hypertension.highest_bp) || '';
     data.fh2_pud = Boolean(fh.peptic_ulcer_disease);
     data.fh2_pneumonia = Boolean(fh.pneumonia);

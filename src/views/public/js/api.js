@@ -707,6 +707,9 @@ const SpaRouter = {
       currentMain.classList.remove('spa-view-fade-in');
       void currentMain.offsetWidth; // Trigger reflow for smooth animation
       currentMain.classList.add('spa-view-fade-in');
+      currentMain.addEventListener('animationend', () => {
+        currentMain.classList.remove('spa-view-fade-in');
+      }, { once: true });
 
       // 4. Swap page-level modals located outside .main-content
       document.querySelectorAll('[data-spa-modal="true"]').forEach(el => el.remove());

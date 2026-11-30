@@ -2493,7 +2493,7 @@
       v.fh_heart_attack = v.fh_heart_attack ?? Boolean(fh.heart_attack);
       v.fh_dm = v.fh_dm ?? Boolean(fh.dm || fh.diabetes_mellitus);
       v.fh_asthma = v.fh_asthma ?? Boolean(fh.asthma);
-      v.fh_cancer = v.fh_cancer ?? Boolean(typeof fh.cancer === 'object' ? fh.cancer.has : fh.cancer);
+      v.fh_cancer = v.fh_cancer ?? Boolean((fh.cancer && typeof fh.cancer === 'object') ? fh.cancer.has : fh.cancer);
       v.fh_kidney_disease = v.fh_kidney_disease ?? Boolean(fh.kidney_disease);
       v.co_morbid = v.co_morbid || cb.co_morbid || '';
       v.allergy = v.allergy || cb.allergy || pmh.allergy || '';
@@ -2605,17 +2605,17 @@
       // Back Page Past Medical History
       v.pmh_allergy = v.pmh_allergy || pmh.allergy || v.allergy || '';
       v.pmh_asthma = v.pmh_asthma ?? Boolean(pmh.asthma);
-      v.pmh_cancer = v.pmh_cancer ?? Boolean(typeof pmh.cancer === 'object' ? pmh.cancer.has : pmh.cancer);
+      v.pmh_cancer = v.pmh_cancer ?? Boolean((pmh.cancer && typeof pmh.cancer === 'object') ? pmh.cancer.has : pmh.cancer);
       v.pmh_cancer_organ = v.pmh_cancer_organ || (pmh.cancer && pmh.cancer.organ) || '';
       v.pmh_cerebrovascular = v.pmh_cerebrovascular ?? Boolean(pmh.cerebrovascular_disease);
       v.pmh_cad = v.pmh_cad ?? Boolean(pmh.coronary_artery_disease);
       v.pmh_diabetes = v.pmh_diabetes ?? Boolean(pmh.diabetes_mellitus);
       v.pmh_emphysema = v.pmh_emphysema ?? Boolean(pmh.emphysema);
       v.pmh_epilepsy = v.pmh_epilepsy ?? Boolean(pmh.epilepsy_seizure_disorder);
-      v.pmh_hepatitis = v.pmh_hepatitis ?? Boolean(typeof pmh.hepatitis === 'object' ? pmh.hepatitis.has : pmh.hepatitis);
+      v.pmh_hepatitis = v.pmh_hepatitis ?? Boolean((pmh.hepatitis && typeof pmh.hepatitis === 'object') ? pmh.hepatitis.has : pmh.hepatitis);
       v.pmh_hepatitis_type = v.pmh_hepatitis_type || (pmh.hepatitis && pmh.hepatitis.type) || '';
       v.pmh_hyperlipidemia = v.pmh_hyperlipidemia ?? Boolean(pmh.hyperlipidemia);
-      v.pmh_hypertension = v.pmh_hypertension ?? Boolean(typeof pmh.hypertension === 'object' ? pmh.hypertension.has : pmh.hypertension);
+      v.pmh_hypertension = v.pmh_hypertension ?? Boolean((pmh.hypertension && typeof pmh.hypertension === 'object') ? pmh.hypertension.has : pmh.hypertension);
       v.pmh_hypertension_bp = v.pmh_hypertension_bp || (pmh.hypertension && pmh.hypertension.highest_bp) || '';
       v.pmh_pud = v.pmh_pud ?? Boolean(pmh.peptic_ulcer_disease);
       v.pmh_pneumonia = v.pmh_pneumonia ?? Boolean(pmh.pneumonia);
@@ -2632,17 +2632,17 @@
       // Back Page Family History
       v.fh2_allergy = v.fh2_allergy || (fh.allergy && typeof fh.allergy === 'string' ? fh.allergy : '') || '';
       v.fh2_asthma = v.fh2_asthma ?? Boolean(fh.asthma);
-      v.fh2_cancer = v.fh2_cancer ?? Boolean(typeof fh.cancer === 'object' ? fh.cancer.has : fh.cancer);
+      v.fh2_cancer = v.fh2_cancer ?? Boolean((fh.cancer && typeof fh.cancer === 'object') ? fh.cancer.has : fh.cancer);
       v.fh2_cancer_organ = v.fh2_cancer_organ || (fh.cancer && fh.cancer.organ) || '';
       v.fh2_cerebrovascular = v.fh2_cerebrovascular ?? Boolean(fh.cerebrovascular_disease);
       v.fh2_cad = v.fh2_cad ?? Boolean(fh.coronary_artery_disease);
       v.fh2_diabetes = v.fh2_diabetes ?? Boolean(fh.diabetes_mellitus);
       v.fh2_emphysema = v.fh2_emphysema ?? Boolean(fh.emphysema);
       v.fh2_epilepsy = v.fh2_epilepsy ?? Boolean(fh.epilepsy_seizure_disorder);
-      v.fh2_hepatitis = v.fh2_hepatitis ?? Boolean(typeof fh.hepatitis === 'object' ? fh.hepatitis.has : fh.hepatitis);
+      v.fh2_hepatitis = v.fh2_hepatitis ?? Boolean((fh.hepatitis && typeof fh.hepatitis === 'object') ? fh.hepatitis.has : fh.hepatitis);
       v.fh2_hepatitis_type = v.fh2_hepatitis_type || (fh.hepatitis && fh.hepatitis.type) || '';
       v.fh2_hyperlipidemia = v.fh2_hyperlipidemia ?? Boolean(fh.hyperlipidemia);
-      v.fh2_hypertension = v.fh2_hypertension ?? Boolean(typeof fh.hypertension === 'object' ? fh.hypertension.has : fh.hypertension);
+      v.fh2_hypertension = v.fh2_hypertension ?? Boolean((fh.hypertension && typeof fh.hypertension === 'object') ? fh.hypertension.has : fh.hypertension);
       v.fh2_hypertension_bp = v.fh2_hypertension_bp || (fh.hypertension && fh.hypertension.highest_bp) || '';
       v.fh2_pud = v.fh2_pud ?? Boolean(fh.peptic_ulcer_disease);
       v.fh2_pneumonia = v.fh2_pneumonia ?? Boolean(fh.pneumonia);

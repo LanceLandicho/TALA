@@ -1282,8 +1282,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       lines2.push(`Epilepsy/Seizure Disorder:\n${chk(pmh.epilepsy_seizure_disorder === true)} Yes\n${chk(pmh.epilepsy_seizure_disorder === false)} No\n`);
       lines2.push(`Hepatitis (specify type): ${pmh_hep.type || ''}`);
       lines2.push(`Hyperlipidemia:\n${chk(pmh.hyperlipidemia === true)} Yes\n${chk(pmh.hyperlipidemia === false)} No\n`);
-      lines2.push(`Hypertension:\n${chk(pmh_htn.has === true)} Yes\n${chk(pmh_htn.has === false)} No`);
-      lines2.push(`Highest BP Recorded: ${pmh_htn.highest_bp || ''}\n`);
+      lines2.push(`Hypertension:\n${chk(pmh_htn?.has === true)} Yes\n${chk(pmh_htn?.has === false)} No`);
+      lines2.push(`Highest BP Recorded: ${pmh_htn?.highest_bp || ''}\n`);
       lines2.push(`Peptic Ulcer Disease:\n${chk(pmh.peptic_ulcer_disease === true)} Yes\n${chk(pmh.peptic_ulcer_disease === false)} No\n`);
       lines2.push(`Pneumonia:\n${chk(pmh.pneumonia === true)} Yes\n${chk(pmh.pneumonia === false)} No\n`);
       lines2.push(`Thyroid Disease:\n${chk(pmh.thyroid_disease === true)} Yes\n${chk(pmh.thyroid_disease === false)} No\n`);
@@ -1307,8 +1307,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       lines2.push(`Epilepsy/Seizure Disorder:\n${chk(fh2.epilepsy_seizure_disorder === true)} Yes\n${chk(fh2.epilepsy_seizure_disorder === false)} No\n`);
       lines2.push(`Hepatitis (specify type): ${fh_hep.type || ''}`);
       lines2.push(`Hyperlipidemia:\n${chk(fh2.hyperlipidemia === true)} Yes\n${chk(fh2.hyperlipidemia === false)} No\n`);
-      lines2.push(`Hypertension:\n${chk(fh_htn.has === true)} Yes\n${chk(fh_htn.has === false)} No`);
-      lines2.push(`Highest BP Recorded: ${fh_htn.highest_bp || ''}\n`);
+      lines2.push(`Hypertension:\n${chk(fh_htn?.has === true)} Yes\n${chk(fh_htn?.has === false)} No`);
+      lines2.push(`Highest BP Recorded: ${fh_htn?.highest_bp || ''}\n`);
       lines2.push(`Peptic Ulcer Disease:\n${chk(fh2.peptic_ulcer_disease === true)} Yes\n${chk(fh2.peptic_ulcer_disease === false)} No\n`);
       lines2.push(`Pneumonia:\n${chk(fh2.pneumonia === true)} Yes\n${chk(fh2.pneumonia === false)} No\n`);
       lines2.push(`Thyroid Disease:\n${chk(fh2.thyroid_disease === true)} Yes\n${chk(fh2.thyroid_disease === false)} No\n`);
@@ -1740,9 +1740,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     setCheck('itr2-pmh-asthma-no', pmh.asthma === false);
 
     const pmhCancer = pmh.cancer || {};
-    setCheck('itr2-pmh-cancer-yes', pmhCancer.has === true || pmh.cancer === true);
-    setCheck('itr2-pmh-cancer-no', pmhCancer.has === false || pmh.cancer === false);
-    setField('itr2-pmh-cancer-organ', pmhCancer.organ || '');
+    setCheck('itr2-pmh-cancer-yes', pmhCancer?.has === true || pmh.cancer === true);
+    setCheck('itr2-pmh-cancer-no', pmhCancer?.has === false || pmh.cancer === false);
+    setField('itr2-pmh-cancer-organ', pmhCancer?.organ || '');
 
     setCheck('itr2-pmh-cvd-yes', pmh.cerebrovascular_disease === true);
     setCheck('itr2-pmh-cvd-no', pmh.cerebrovascular_disease === false);
@@ -1756,17 +1756,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     setCheck('itr2-pmh-epilepsy-no', pmh.epilepsy_seizure_disorder === false);
 
     const pmhHep = pmh.hepatitis || {};
-    setCheck('itr2-pmh-hep-yes', pmhHep.has === true);
-    setCheck('itr2-pmh-hep-no', pmhHep.has === false);
-    setField('itr2-pmh-hep-type', pmhHep.type || '');
+    setCheck('itr2-pmh-hep-yes', pmhHep?.has === true);
+    setCheck('itr2-pmh-hep-no', pmhHep?.has === false);
+    setField('itr2-pmh-hep-type', pmhHep?.type || '');
 
     setCheck('itr2-pmh-hyperlipid-yes', pmh.hyperlipidemia === true);
     setCheck('itr2-pmh-hyperlipid-no', pmh.hyperlipidemia === false);
 
     const pmhHtn = pmh.hypertension || {};
-    setCheck('itr2-pmh-htn-yes', pmhHtn.has === true);
-    setCheck('itr2-pmh-htn-no', pmhHtn.has === false);
-    setField('itr2-pmh-htn-highest', pmhHtn.highest_bp || '');
+    setCheck('itr2-pmh-htn-yes', pmhHtn?.has === true);
+    setCheck('itr2-pmh-htn-no', pmhHtn?.has === false);
+    setField('itr2-pmh-htn-highest', pmhHtn?.highest_bp || '');
 
     setCheck('itr2-pmh-pud-yes', pmh.peptic_ulcer_disease === true);
     setCheck('itr2-pmh-pud-no', pmh.peptic_ulcer_disease === false);
@@ -1814,9 +1814,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     setCheck('itr2-fh-asthma-no', fh2.asthma === false);
 
     const fhCancer = fh2.cancer || {};
-    setCheck('itr2-fh-cancer-yes', fhCancer.has === true);
-    setCheck('itr2-fh-cancer-no', fhCancer.has === false);
-    setField('itr2-fh-cancer-organ', fhCancer.organ || '');
+    setCheck('itr2-fh-cancer-yes', fhCancer?.has === true);
+    setCheck('itr2-fh-cancer-no', fhCancer?.has === false);
+    setField('itr2-fh-cancer-organ', fhCancer?.organ || '');
 
     setCheck('itr2-fh-cvd-yes', fh2.cerebrovascular_disease === true);
     setCheck('itr2-fh-cvd-no', fh2.cerebrovascular_disease === false);
@@ -1830,17 +1830,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     setCheck('itr2-fh-epilepsy-no', fh2.epilepsy_seizure_disorder === false);
 
     const fhHep = fh2.hepatitis || {};
-    setCheck('itr2-fh-hep-yes', fhHep.has === true);
-    setCheck('itr2-fh-hep-no', fhHep.has === false);
-    setField('itr2-fh-hep-type', fhHep.type || '');
+    setCheck('itr2-fh-hep-yes', fhHep?.has === true);
+    setCheck('itr2-fh-hep-no', fhHep?.has === false);
+    setField('itr2-fh-hep-type', fhHep?.type || '');
 
     setCheck('itr2-fh-hyperlipid-yes', fh2.hyperlipidemia === true);
     setCheck('itr2-fh-hyperlipid-no', fh2.hyperlipidemia === false);
 
     const fhHtn = fh2.hypertension || {};
-    setCheck('itr2-fh-htn-yes', fhHtn.has === true);
-    setCheck('itr2-fh-htn-no', fhHtn.has === false);
-    setField('itr2-fh-htn-highest', fhHtn.highest_bp || '');
+    setCheck('itr2-fh-htn-yes', fhHtn?.has === true);
+    setCheck('itr2-fh-htn-no', fhHtn?.has === false);
+    setField('itr2-fh-htn-highest', fhHtn?.highest_bp || '');
 
     setCheck('itr2-fh-pud-yes', fh2.peptic_ulcer_disease === true);
     setCheck('itr2-fh-pud-no', fh2.peptic_ulcer_disease === false);

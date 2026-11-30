@@ -23,7 +23,7 @@ function classifyStaleAuditReference(log, knownUserIds) {
     if (log.user_email || log.actor_name_snapshot) return 'historical_valid';
     return 'missing_snapshot';
   }
-  if (!knownUserIds.has(log.user_id)) {
+  if (!knownUserIds || !knownUserIds.has(log.user_id)) {
     if (log.user_email || log.actor_name_snapshot) return 'historical_valid';
     return 'missing_snapshot';
   }
